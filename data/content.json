@@ -1,0 +1,361 @@
+{
+  "site": {
+    "name": "HAEBOLLAG",
+    "org": "지역청년문화 사회적협동조합 해볼락",
+    "shortName": "해볼락",
+    "url": "https://www.haebollag.com",
+    "description": "지역청년문화 사회적협동조합 해볼락. 지역에서 청년들이 선택할 수 있는 일과 도전의 기회를 만들어 갑니다.",
+    "ceo": "이산하",
+    "businessNumber": "851-82-00587",
+    "phone": "063-433-2882",
+    "email": "haebollag@gmail.com",
+    "address": "전북특별자치도 진안군 진안읍 진무로 1085, 2층 201호",
+    "mapEmbed": "https://maps-api-ssl.google.com/maps?hl=ko&ll=35.791677,127.426868&output=embed&q=35.791677,127.426868&z=17",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=35.791677,127.426868",
+    "copyright": "© 2026 HAEBOLLAG. All rights reserved.",
+    "ogImage": "assets/img/og-cover.png",
+    "jinanBusUrl": "https://jolly-plant-05e926610.8.azurestaticapps.net/"
+  },
+  "nav": [
+    { "id": "home", "label": "홈", "href": "index.html" },
+    { "id": "about", "label": "해볼락 소개", "href": "about.html" },
+    { "id": "artworks", "label": "J:IN ArtWorks", "href": "artworks.html" },
+    { "id": "local", "label": "로컬 프로젝트", "href": "local.html" },
+    { "id": "contact", "label": "문의하기", "href": "contact.html" }
+  ],
+  "pages": {
+    "home": {
+      "path": "/",
+      "title": "해볼락 HAEBOLLAG | 지역청년문화 사회적협동조합",
+      "description": "지역에서 청년들이 선택할 수 있는 일과 도전의 기회를 만들어 갑니다. 진안의 지역청년문화 사회적협동조합 해볼락."
+    },
+    "about": {
+      "path": "/about.html",
+      "title": "해볼락 소개 | HAEBOLLAG",
+      "description": "해볼락은 전북특별자치도 진안군을 기반으로 활동하는 사회적협동조합입니다. 해볼락의 미션과 걸어온 길을 소개합니다."
+    },
+    "artworks": {
+      "path": "/artworks.html",
+      "title": "J:IN ArtWorks | HAEBOLLAG",
+      "description": "지역을 콘텐츠로, 가능성을 현실로. 해볼락의 콘텐츠 기획·디자인·제작 전문 브랜드 J:IN ArtWorks의 보드게임·3D 제품·그림지도·굿즈 포트폴리오."
+    },
+    "local": {
+      "path": "/local.html",
+      "title": "로컬 프로젝트 · 진안 버스 | HAEBOLLAG",
+      "description": "그래서 이 버스 맞아요? 진안군 649개 정류장, 완행부터 시외까지 한눈에 확인하는 진안 버스 로컬 웹앱."
+    },
+    "contact": {
+      "path": "/contact.html",
+      "title": "문의하기 | HAEBOLLAG",
+      "description": "콘텐츠 개발, 디자인 및 제작 의뢰, 지역 협력과 새로운 프로젝트 등 다양한 제안을 기다립니다. 지역청년문화 사회적협동조합 해볼락."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "지역청년문화 사회적협동조합",
+      "title": "해볼락",
+      "subtitle": "지역에서 청년들이 선택할 수 있는 일과 도전의 기회를 만들어 갑니다."
+    },
+    "features": [
+      {
+        "id": "haebollag",
+        "type": "statement",
+        "title": "해볼락",
+        "lead": "지역에서 청년들이 할 수 있는 일이 더 많아지도록.",
+        "body": "해볼락은 새로운 사업을 발굴하고, 다양한 시도를 통해 청년들이 선택할 수 있는 기회를 만들어 갑니다.",
+        "link": { "label": "해볼락 소개", "href": "about.html" },
+        "image": null,
+        "alt": ""
+      },
+      {
+        "id": "artworks",
+        "type": "media",
+        "title": "J:IN ArtWorks",
+        "lead": "지역을 콘텐츠로, 가능성을 현실로.",
+        "body": "지역의 자원과 전문성을 바탕으로 새로운 콘텐츠를 기획하고 디자인하며 제작합니다.",
+        "link": { "label": "J:IN ArtWorks 소개", "href": "artworks.html" },
+        "image": "assets/img/home-artworks.webp",
+        "alt": "보드게임을 함께하며 웃고 있는 아이들"
+      },
+      {
+        "id": "bus",
+        "type": "media",
+        "title": "진안 버스",
+        "lead": "군내·시외버스 시간표, 한눈에.",
+        "body": "진안군 버스 시간표와 가까운 정류장을 찾는 로컬 웹앱입니다.",
+        "link": { "label": "진안 버스 소개", "href": "local.html" },
+        "image": "assets/img/home-jinanbus.webp",
+        "alt": "진안 버스 앱 화면 4컷"
+      }
+    ],
+    "cta": {
+      "title": "함께 새로운 가능성을 만들어 갑니다",
+      "body": "사업 의뢰부터 새로운 프로젝트와 지역 협력까지, 해볼락은 다양한 제안과 협업을 기다립니다.",
+      "link": { "label": "문의하기", "href": "contact.html" }
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "ABOUT HAEBOLLAG",
+      "title": "해볼락 소개"
+    },
+    "intro": {
+      "title": "해볼락은 어떤 조직인가요?",
+      "paragraphs": [
+        "해볼락은 전북특별자치도 진안군을 기반으로 활동하는 사회적협동조합입니다.",
+        "지역에서 살아가는 청년들에게는 다양한 가능성이 있지만, 실제로 선택할 수 있는 일과 새로운 도전의 기회는 충분하지 않습니다.",
+        "해볼락은 이러한 한계를 조금씩 넓혀 가기 위해 새로운 사업을 발굴하고, 지역의 자원과 사람을 연결하며, 청년들이 다양한 일을 시도할 수 있는 환경을 만들어 가고 있습니다.",
+        "모든 청년이 원하는 일을 만들어 줄 수는 없지만, 우리가 만들어 내는 하나의 사업이 누군가에게는 새로운 선택지가 될 수 있다고 생각합니다."
+      ]
+    },
+    "mission": {
+      "eyebrow": "OUR MISSION",
+      "title": "우리의 미션",
+      "statement": "지역에서 청년들이 선택할 수 있는 일과 도전의 기회를 만들어 갑니다.",
+      "note": "새로운 선택지를 하나씩 만들어 가는 것. 그것이 해볼락이 존재하는 이유입니다."
+    },
+    "pillars": [
+      {
+        "title": "사업 발굴",
+        "body": "지역의 자원과 수요를 살피고, 새로운 사업의 가능성을 발굴합니다. 작은 아이디어를 실제 사업으로 발전시켜 나갑니다.",
+        "image": "assets/img/about-business.png",
+        "alt": "사업 발굴 아이콘"
+      },
+      {
+        "title": "도전의 기회",
+        "body": "청년들이 자신의 관심과 역량을 바탕으로 새로운 일을 경험하고, 직접 사업과 프로젝트에 도전할 수 있는 기회를 만들어 갑니다.",
+        "image": "assets/img/about-challenge.png",
+        "alt": "도전의 기회 아이콘"
+      },
+      {
+        "title": "지속 가능한 운영",
+        "body": "일회성 활동에 머무르지 않고 지속 가능한 수익 구조를 만들어, 안정적인 일자리와 새로운 도전의 기반을 마련하고자 합니다.",
+        "image": "assets/img/about-sustain.png",
+        "alt": "지속 가능한 운영 아이콘"
+      }
+    ],
+    "history": {
+      "title": "해볼락이 걸어온 길",
+      "items": [
+        { "year": "2024", "title": "지역청년문화 사회적협동조합 해볼락 설립", "desc": "문화체육관광부 설립인가" },
+        { "year": "2025", "title": "문화체육관광형 예비사회적기업 지정", "desc": "" },
+        { "year": "2026", "title": "J:IN ArtWorks 브랜드 출범", "desc": "콘텐츠 기획·디자인·제작 전문 브랜드" }
+      ]
+    },
+    "business": {
+      "title": "미션을 실현하는 사업",
+      "paragraphs": [
+        "해볼락은 지속 가능한 사업을 통해 청년들의 일과 도전의 기회를 만들어 갑니다.",
+        "J:IN ArtWorks는 이러한 노력의 일환으로 운영하는 해볼락의 콘텐츠 기획·디자인·제작 전문 브랜드입니다.",
+        "사업에서 창출되는 수익은 조직의 지속 가능한 운영과 새로운 일과 도전의 기회를 마련하는 기반이 됩니다."
+      ],
+      "link": { "label": "J:IN ArtWorks 소개", "href": "artworks.html" }
+    }
+  },
+  "artworks": {
+    "hero": {
+      "eyebrow": "J:IN ArtWorks",
+      "title": "지역을 콘텐츠로, 가능성을 현실로.",
+      "subtitle": "J:IN ArtWorks"
+    },
+    "intro": {
+      "title": "J:IN ArtWorks",
+      "paragraphs": [
+        "J:IN ArtWorks는 지역청년문화 사회적협동조합 해볼락의 콘텐츠 기획·디자인·제작 전문 브랜드입니다.",
+        "지역의 자원과 전문성, 그리고 고객의 아이디어를 바탕으로 새로운 콘텐츠와 제품을 개발합니다.",
+        "기획부터 디자인, 제작까지 연결하여 아이디어가 실제 제품과 콘텐츠로 구현될 수 있도록 함께합니다."
+      ]
+    },
+    "sections": [
+      {
+        "id": "boardgames",
+        "title": "보드게임 포트폴리오",
+        "items": [
+          {
+            "id": "bbapbbap",
+            "title": "뾱뾱이 탐험대",
+            "tag": "지역 관광·체험",
+            "desc": "진안의 마을 체험 요소를 소재로 한 순발력·관찰형 보드게임. 흡착 도구로 타일을 찾고 체험 요소를 모으며 진안의 지역자원을 놀이로 접할 수 있습니다.",
+            "image": "assets/img/item-bbapbbap.webp",
+            "alt": "뾱뾱이 탐험대 보드게임 상자와 구성품"
+          },
+          {
+            "id": "eodikkaji",
+            "title": "진안, 어디까지 가봤니?",
+            "tag": "지역 이해·관광",
+            "desc": "진안의 마을과 관광자원을 여행하듯 탐방하는 보드게임. 장소를 선택하고 이동하는 과정을 통해 진안의 공간과 이야기를 경험할 수 있습니다.",
+            "image": "assets/img/item-eodikkaji.webp",
+            "alt": "진안, 어디까지 가봤니? 보드게임 상자와 구성품"
+          },
+          {
+            "id": "popopang",
+            "title": "포포팡",
+            "tag": "자연·관광",
+            "desc": "전북 10대 명산을 소재로 한 가족형 보드게임. 산을 주제로 한 수색과 관찰의 재미로 지역의 자연자원을 만나볼 수 있습니다.",
+            "award": "2026 진안 관광벤처 지원사업 최우수 선정.",
+            "image": "assets/img/item-popopang.webp",
+            "alt": "포포팡 보드게임 상자와 구성품"
+          },
+          {
+            "id": "hanbae",
+            "title": "한 배를 탔다",
+            "tag": "기관 맞춤 개발",
+            "desc": "협동조합의 의사결정과 민주적 운영을 체험하는 교육용 보드게임. 사건을 두고 함께 의논하고 투표하며 협동조합의 원칙과 민주적 운영을 경험합니다. 본품 200개 제작·납품.",
+            "image": "assets/img/item-hanbae.webp",
+            "alt": "한 배를 탔다 보드게임 상자와 구성품"
+          },
+          {
+            "id": "nabi",
+            "title": "나비의 숲",
+            "tag": "생태교육",
+            "desc": "나비와 먹이식물의 관계를 소재로 한 고원의숲 생태교육용 보드게임. 먹이식물을 모아 심고 나비를 숲으로 유치하는 놀이를 통해 생물 간 관계와 서식환경의 중요성을 배웁니다.",
+            "image": "assets/img/item-nabi.webp",
+            "alt": "나비의 숲 보드게임 구성품"
+          },
+          {
+            "id": "maisan",
+            "title": "마이산이 아니야!",
+            "tag": "지역 관광·심리전 · 8세 이상 · 3~5인 · 20~30분",
+            "desc": "마이산의 진짜·거짓 이야기를 엽서로 보내고 간파하는 보드게임. 8세 이상, 3~5명이 20~30분 동안 즐길 수 있습니다.",
+            "image": "assets/img/item-maisan.webp",
+            "alt": "마이산이 아니야! 보드게임 상자와 구성품"
+          },
+          {
+            "id": "jscreators",
+            "title": "J's 여행 크리에이터스",
+            "tag": "지역 전략·2인 전용 · 8세 이상 · 2인 · 20분",
+            "desc": "마이산·태고정·수선루·어은공소·죽도 등 진안고원 5대 명소를 소재로 한 콘텐츠 대결 보드게임. 8세 이상, 2명이 20분 동안 즐길 수 있습니다.",
+            "image": "assets/img/item-jscreators.webp",
+            "alt": "J's 여행 크리에이터스 보드게임 상자와 구성품"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "3D 제품 · 그림지도 · 굿즈",
+        "items": [
+          {
+            "id": "forestheal",
+            "title": "산림치유원 3D 퍼즐",
+            "tag": "기관 맞춤 제작·납품",
+            "desc": "전국 10개 산림치유원의 지형과 길을 입체 퍼즐로 담아낸 체험형 제품. 기관의 활용 목적에 맞춰 맞춤 제작·납품했습니다.",
+            "image": "assets/img/item-forestheal.webp",
+            "alt": "산림치유원 3D 퍼즐"
+          },
+          {
+            "id": "forestfest",
+            "title": "산림문화페스티벌 3D 퍼즐",
+            "tag": "기관 맞춤 제작·납품",
+            "desc": "산림문화페스티벌의 체험 콘텐츠로 활용되는 3D 퍼즐. 행사 목적에 맞춘 입체 체험 제품 개발 사례입니다.",
+            "image": "assets/img/item-forestfest.webp",
+            "alt": "산림문화페스티벌 3D 퍼즐"
+          },
+          {
+            "id": "eupmyeon",
+            "title": "진안군 11개 읍·면 3D 퍼즐",
+            "tag": "지역 이해·교육 교구",
+            "desc": "진안군 1읍 10면을 입체 퍼즐로 구성한 교육 교구. 행정구역과 지역의 공간적 관계를 직접 맞춰 보며 익힐 수 있습니다.",
+            "image": "assets/img/item-eupmyeon.webp",
+            "alt": "진안군 11개 읍·면 3D 퍼즐"
+          },
+          {
+            "id": "gowongil",
+            "title": "진안고원길 굿즈",
+            "tag": "관광상품",
+            "desc": "진안고원길의 풍경과 길에 대한 기억을 담은 관광기념품. 여행 이후에도 진안을 떠올릴 수 있는 제품을 지향합니다.",
+            "image": "assets/img/item-gowongil.webp",
+            "alt": "진안고원길 굿즈"
+          },
+          {
+            "id": "thisismap",
+            "title": "THIS IS 진안고원!",
+            "tag": "지역 그림지도·교육 콘텐츠",
+            "desc": "진안 11개 읍·면의 자연·문화·관광자원을 일러스트로 담은 그림지도. 지역 이해형 체험 및 교육 자료로 활용할 수 있습니다.",
+            "image": "assets/img/item-thisismap.webp",
+            "alt": "THIS IS 진안고원! 그림지도",
+            "fit": "contain"
+          }
+        ]
+      }
+    ]
+  },
+  "local": {
+    "hero": {
+      "eyebrow": "로컬 프로젝트 · 진안 버스",
+      "title": "그래서 이 버스 맞아요?",
+      "title2": "여기서 확인하세요",
+      "subtitle": "진안군 649개 정류장, 완행부터 시외까지 한눈에",
+      "cta": { "label": "진안 버스 바로 열기", "href": "https://jolly-plant-05e926610.8.azurestaticapps.net/" }
+    },
+    "why": {
+      "eyebrow": "왜 만들었나",
+      "title": "처음 오신 분도, 어르신도 터미널 앞에서 헤매지 않도록",
+      "paragraphs": [
+        "국토교통부 공공데이터(TAGO)만으로는 빠뜨리기 쉬운 중간 회차와 막차, 시외버스 시간까지 진안군 공식 시간표와 직접 대조해 담았습니다.",
+        "649개 정류장의 완행·시외버스 시간표를 한곳에서 보고, 학교·가게·기관 이름으로 가까운 정류장을 찾을 수 있습니다.",
+        "‘큰 글씨’ 모드와 자주 찾는 정류장·구간 즐겨찾기로 어르신도 어렵지 않게 확인할 수 있습니다."
+      ]
+    },
+    "features": {
+      "eyebrow": "주요 기능 4컷",
+      "title": "한눈에 보고 바로 쓰는 기능",
+      "items": [
+        {
+          "title": "농어촌(완행)·시외(직통) 통합 시간표",
+          "desc": "진안터미널→주천면 완행·시외를 한 흐름으로. 첫차·막차와 오늘 남은 버스까지.",
+          "image": "assets/img/bus-shot-1.png",
+          "alt": "진안터미널에서 주천면 방면 통합 시간표 화면"
+        },
+        {
+          "title": "전주·각 방면 시외버스 31회+",
+          "desc": "전주행 하루 31회를 비롯해 장수·무주·서울·대구 등 각 방면 시외 시간표까지 한눈에.",
+          "image": "assets/img/bus-shot-2.png",
+          "alt": "진안터미널에서 전주 방면 시외버스 시간표 화면"
+        },
+        {
+          "title": "어르신 ‘큰 글씨’ · 즐겨찾기 첫 화면",
+          "desc": "‘큰 글씨’ 버튼 한 번으로 글씨가 커집니다. 자주 찾는 정류장과 구간 즐겨찾기는 첫 화면에 모아 두고, 지도는 ‘🗺️ 지도 보기’로 필요할 때만 펼칩니다.",
+          "image": "assets/img/bus-shot-3.webp",
+          "alt": "3D 클레이 버스 디오라마와 ‘큰 글씨’ 버튼이 있는 진안 버스 첫 화면"
+        },
+        {
+          "title": "‘중앙초’ 등 장소·가게 이름으로 가까운 정류장 찾기",
+          "desc": "학교·가게·기관 이름을 치면 가까운 정류장을 거리·도보 시간과 함께 알려 줍니다.",
+          "image": "assets/img/bus-shot-4.png",
+          "alt": "장소 이름으로 가까운 정류장을 찾는 화면"
+        }
+      ]
+    },
+    "expansion": {
+      "eyebrow": "협력 및 확장",
+      "title": "함께 최신화하고, 더 많은 곳에 쓰이도록",
+      "items": [
+        {
+          "title": "지역 시간표 최신화 협력",
+          "desc": "시간표가 바뀌면 알려 주세요. 진안군 공식 시간표와 대조해 바로 반영합니다."
+        },
+        {
+          "title": "정류장 QR 안내판 시범 설치",
+          "desc": "정류장 이름과 QR 하나로, 그 정류장의 모든 시간표를 휴대폰에서 엽니다."
+        },
+        {
+          "title": "타 지자체·기관 맞춤형 로컬 웹앱 제작 문의",
+          "desc": "같은 구조를 다른 지역·기관에 맞게 제작합니다.",
+          "contact": "haebollag@gmail.com · 063-433-2882"
+        }
+      ]
+    },
+    "note": "데이터 출처: 국토교통부 TAGO + 진안군 공식 시간표(군내·시외 26.8.1. 기준). 표의 시간은 출발지 기준이며, 실제 운행은 도로 상황에 따라 달라질 수 있습니다."
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "CONTACT",
+      "title": "문의하기"
+    },
+    "intro": {
+      "title": "함께할 가능성을 찾습니다.",
+      "body": "콘텐츠 개발, 디자인 및 제작 의뢰, 지역 협력과 새로운 프로젝트 등 다양한 제안을 기다립니다."
+    },
+    "contactTitle": "연락처"
+  }
+}

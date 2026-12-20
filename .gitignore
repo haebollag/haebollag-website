@@ -1,0 +1,13 @@
+# 검증 스크린샷·리포트 (로컬에서 `python3 tools/verify.py` 가 생성)
+preview/
+
+# 기존 Google Sites 대조용 HTML 스냅샷 (원본 대조 자료 · 배포 불필요)
+reference/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

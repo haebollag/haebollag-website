@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block main %}
+<main id="main">
+  <section class="page-hero page-hero--artworks">
+    <div class="container">
+      <p class="eyebrow reveal">{{ artworks.hero.eyebrow }}</p>
+      <h1 class="page-hero__title page-hero__title--statement reveal">{{ artworks.hero.title }}</h1>
+    </div>
+  </section>
+
+  <section class="section section--brand">
+    <div class="container intro-grid">
+      <h2 class="section-title section-title--brand reveal">{{ artworks.intro.title }}</h2>
+      <div class="prose reveal">
+        {% for p in artworks.intro.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% for sec in artworks.sections %}
+  <section class="section portfolio portfolio--{{ sec.id }}" id="{{ sec.id }}">
+    <div class="container">
+      <header class="portfolio__head reveal">
+        <span class="portfolio__ornament" aria-hidden="true"></span>
+        <h2 class="portfolio__title">{{ sec.title }}</h2>
+      </header>
+      <div class="cards">
+        {% for item in sec["items"] %}
+        <article class="card reveal">
+          <figure class="card__media{% if item.fit == 'contain' %} card__media--contain{% endif %}">
+            <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
+          </figure>
+          <div class="card__body">
+            <h3 class="card__title">{{ item.title }}</h3>
+            <p class="card__tag">{{ item.tag }}</p>
+            <p class="card__desc">{{ item.desc }}</p>
+            {% if item.award %}<p class="card__award">{{ item.award }}</p>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+
+  <section class="band band--forest band--cta band--compact">
+    <div class="container band__inner reveal">
+      <h2 class="band__title">{{ home.cta.title }}</h2>
+      <p class="band__body">{{ home.cta.body }}</p>
+      <a class="btn btn--cream" href="{{ home.cta.link.href }}">{{ home.cta.link.label }} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+{% endblock %}

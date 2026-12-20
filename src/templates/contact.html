@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block main %}
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow reveal">{{ contact.hero.eyebrow }}</p>
+      <h1 class="page-hero__title reveal">{{ contact.hero.title }}</h1>
+    </div>
+  </section>
+
+  <section class="section section--contact-intro">
+    <div class="container">
+      <h2 class="contact-statement reveal">{{ contact.intro.title }}</h2>
+      <p class="contact-body reveal">{{ contact.intro.body }}</p>
+      <div class="contact-actions reveal">
+        <a class="btn btn--primary" href="mailto:{{ site.email }}">이메일로 문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--contact">
+    <div class="container">
+      <h2 class="section-title reveal">{{ contact.contactTitle }}</h2>
+      <div class="contact-grid">
+        <ul class="contact-list">
+          <li class="contact-item reveal">
+            <span class="contact-item__label">전화</span>
+            <a class="contact-item__value" href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a>
+          </li>
+          <li class="contact-item reveal">
+            <span class="contact-item__label">이메일</span>
+            <a class="contact-item__value" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </li>
+          <li class="contact-item reveal">
+            <span class="contact-item__label">주소</span>
+            <span class="contact-item__value">{{ site.address }}</span>
+          </li>
+        </ul>
+        <div class="contact-map reveal">
+          <iframe src="{{ site.mapEmbed }}" title="해볼락 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

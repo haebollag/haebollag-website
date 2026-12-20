@@ -1,0 +1,260 @@
+# ============================================================================
+# 해볼락(haebollag.com) 홈페이지 — Decap CMS 설정 (시안)
+# ----------------------------------------------------------------------------
+# · 이 파일은 GitHub 저장소에 올린 뒤 https://<사이트>/admin/ 에서
+#   Decap CMS(구 Netlify CMS)가 data/content.json 을 편집하는 데 사용됩니다.
+# · 저장소: https://github.com/haebollag/haebollag-website
+# · backend.repo 는 실제 저장소 이름(haebollag/haebollag-website)으로 맞춰 두었습니다.
+# · GitHub 로그인(OAuth)에는 OAuth 중계 서비스(base_url) 또는 GitHub App 이 필요합니다.
+#   자세한 절차는 admin/README.md 를 참고하세요.
+# ============================================================================
+
+backend:
+  name: github
+  repo: haebollag/haebollag-website
+  branch: main
+  base_url: https://api.netlify.com       # GitHub OAuth 중계 (Decap CMS 문서 권장 방식)
+  commit_messages:
+    create: "content: {{collection}} 새 항목 '{{slug}}' 추가"
+    update: "content: '{{slug}}' 수정"
+    delete: "content: '{{slug}}' 삭제"
+    uploadMedia: "assets: 이미지 '{{path}}' 업로드"
+    deleteMedia: "assets: 이미지 '{{path}}' 삭제"
+
+locale: ko
+site_url: https://www.haebollag.com
+display_url: https://www.haebollag.com
+logo_url: https://www.haebollag.com/assets/favicon.svg
+
+media_folder: "assets/img"
+public_folder: "assets/img"
+
+collections:
+  - name: content
+    label: 홈페이지 콘텐츠
+    description: 문구와 포트폴리오 항목, 이미지를 수정합니다.
+    files:
+      - name: main
+        label: 홈페이지 전체 콘텐츠 (data/content.json)
+        file: data/content.json
+        fields:
+          - name: site
+            label: 기본 정보 · 연락처
+            widget: object
+            fields:
+              - { name: name, label: 영문 이름, widget: string }
+              - { name: org, label: 기관 이름, widget: string }
+              - { name: shortName, label: 짧은 이름, widget: string }
+              - { name: url, label: 홈페이지 주소, widget: string }
+              - { name: description, label: 사이트 소개 (검색·공유용), widget: text }
+              - { name: ceo, label: 대표자, widget: string }
+              - { name: businessNumber, label: 사업자등록번호, widget: string }
+              - { name: phone, label: 전화, widget: string }
+              - { name: email, label: 이메일, widget: string }
+              - { name: address, label: 주소, widget: string }
+              - { name: mapEmbed, label: 지도 삽입 주소, widget: text, required: false }
+              - { name: mapLink, label: 지도 링크, widget: string, required: false }
+              - { name: copyright, label: 저작권 문구, widget: string }
+              - { name: ogImage, label: 공유 이미지 (OG), widget: image }
+              - { name: jinanBusUrl, label: 진안 버스 링크, widget: string }
+          - name: home
+            label: 홈
+            widget: object
+            fields:
+              - name: hero
+                label: 히어로
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목, widget: string }
+                  - { name: subtitle, label: 소개 문구, widget: text }
+              - name: features
+                label: 소개 피처 (해볼락 · J:IN ArtWorks · 진안 버스)
+                widget: list
+                fields:
+                  - { name: id, label: 식별자, widget: string }
+                  - { name: type, label: 형태 (statement/media), widget: select, options: [statement, media] }
+                  - { name: title, label: 제목, widget: string }
+                  - { name: lead, label: 부제, widget: string }
+                  - { name: body, label: 설명, widget: text }
+                  - name: link
+                    label: 링크
+                    widget: object
+                    fields:
+                      - { name: label, label: 링크 문구, widget: string }
+                      - { name: href, label: 링크 주소, widget: string }
+                  - { name: image, label: 이미지, widget: image, required: false }
+                  - { name: alt, label: 이미지 설명, widget: string, required: false }
+              - name: cta
+                label: 하단 문의 배너
+                widget: object
+                fields:
+                  - { name: title, label: 제목, widget: string }
+                  - { name: body, label: 설명, widget: text }
+                  - name: link
+                    label: 버튼
+                    widget: object
+                    fields:
+                      - { name: label, label: 버튼 문구, widget: string }
+                      - { name: href, label: 버튼 주소, widget: string }
+          - name: about
+            label: 해볼락 소개
+            widget: object
+            fields:
+              - name: hero
+                label: 페이지 상단
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목, widget: string }
+              - name: intro
+                label: 조직 소개
+                widget: object
+                fields:
+                  - { name: title, label: 제목, widget: string }
+                  - { name: paragraphs, label: 본문 문단, widget: list, field: { name: text, label: 문단, widget: text } }
+              - name: mission
+                label: 우리의 미션
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 라벨, widget: string }
+                  - { name: statement, label: 미션 문장, widget: text }
+                  - { name: note, label: 보충 문장, widget: text }
+              - name: pillars
+                label: 핵심 가치
+                widget: list
+                fields:
+                  - { name: title, label: 제목, widget: string }
+                  - { name: body, label: 설명, widget: text }
+                  - { name: image, label: 아이콘 이미지, widget: image }
+                  - { name: alt, label: 이미지 설명, widget: string, required: false }
+              - name: history
+                label: 걸어온 길
+                widget: object
+                fields:
+                  - { name: title, label: 제목, widget: string }
+                  - name: items
+                    label: 연혁
+                    widget: list
+                    fields:
+                      - { name: year, label: 연도, widget: string }
+                      - { name: title, label: 제목, widget: string }
+                      - { name: desc, label: 설명, widget: string, required: false }
+              - name: business
+                label: 미션을 실현하는 사업
+                widget: object
+                fields:
+                  - { name: title, label: 제목, widget: string }
+                  - { name: paragraphs, label: 본문 문단, widget: list, field: { name: text, label: 문단, widget: text } }
+                  - name: link
+                    label: 링크
+                    widget: object
+                    fields:
+                      - { name: label, label: 링크 문구, widget: string }
+                      - { name: href, label: 링크 주소, widget: string }
+          - name: artworks
+            label: J:IN ArtWorks
+            widget: object
+            fields:
+              - name: hero
+                label: 페이지 상단
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목, widget: string }
+                  - { name: subtitle, label: 보조 문구, widget: string, required: false }
+              - name: intro
+                label: 브랜드 소개
+                widget: object
+                fields:
+                  - { name: title, label: 제목, widget: string }
+                  - { name: paragraphs, label: 본문 문단, widget: list, field: { name: text, label: 문단, widget: text } }
+              - name: sections
+                label: 포트폴리오 섹션
+                widget: list
+                fields:
+                  - { name: id, label: 식별자, widget: string }
+                  - { name: title, label: 섹션 제목, widget: string }
+                  - name: items
+                    label: 항목
+                    widget: list
+                    fields:
+                      - { name: id, label: 식별자, widget: string }
+                      - { name: title, label: 이름, widget: string }
+                      - { name: tag, label: 분류 태그, widget: string }
+                      - { name: desc, label: 설명, widget: text }
+                      - { name: award, label: 수상·강조 문구, widget: string, required: false }
+                      - { name: image, label: 제품 사진, widget: image }
+                      - { name: alt, label: 이미지 설명, widget: string, required: false }
+                      - { name: fit, label: 표시 방식 (contain 선택), widget: string, required: false }
+          - name: local
+            label: 로컬 프로젝트 (진안 버스)
+            widget: object
+            fields:
+              - name: hero
+                label: 히어로
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목 1줄, widget: string }
+                  - { name: title2, label: 제목 2줄, widget: string }
+                  - { name: subtitle, label: 소개 문구, widget: string }
+                  - name: cta
+                    label: 버튼
+                    widget: object
+                    fields:
+                      - { name: label, label: 버튼 문구, widget: string }
+                      - { name: href, label: 버튼 주소, widget: string }
+              - name: why
+                label: 왜 만들었나
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목, widget: string }
+                  - { name: paragraphs, label: 본문 문단, widget: list, field: { name: text, label: 문단, widget: text } }
+              - name: features
+                label: 주요 기능 4컷
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목, widget: string }
+                  - name: items
+                    label: 기능
+                    widget: list
+                    fields:
+                      - { name: title, label: 제목, widget: string }
+                      - { name: desc, label: 설명, widget: text }
+                      - { name: image, label: 스크린샷, widget: image }
+                      - { name: alt, label: 이미지 설명, widget: string, required: false }
+              - name: expansion
+                label: 협력 및 확장
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목, widget: string }
+                  - name: items
+                    label: 항목
+                    widget: list
+                    fields:
+                      - { name: title, label: 제목, widget: string }
+                      - { name: desc, label: 설명, widget: text }
+                      - { name: contact, label: 연락처 문구, widget: string, required: false }
+              - { name: note, label: 데이터 출처 안내, widget: text }
+          - name: contact
+            label: 문의하기
+            widget: object
+            fields:
+              - name: hero
+                label: 페이지 상단
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목, widget: string }
+              - name: intro
+                label: 안내 문구
+                widget: object
+                fields:
+                  - { name: title, label: 강조 문장, widget: string }
+                  - { name: body, label: 설명, widget: text }
+              - { name: contactTitle, label: 연락처 제목, widget: string }

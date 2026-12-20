@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>해볼락 홈페이지 관리자 (시안)</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --hanji: #FAF7EF; --paper: #FFFDF8; --forest: #1E5631; --forest-dark: #143D22;
+      --gold: #B58B4C; --gold-soft: #EFE4CC; --ink: #1F2A22; --muted: #5A665D;
+      --line: #E3DAC6; --line-soft: #ECE5D5;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+      color: var(--ink); background: var(--hanji); font-size: 14.5px; line-height: 1.6;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .admin { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+
+    /* 사이드바 */
+    .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--forest-dark); color: #E9E3D2; padding: 22px 16px 20px; display: flex; flex-direction: column; gap: 18px; }
+    .side__brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 14px; border-bottom: 1px solid rgba(250, 247, 239, .14); }
+    .side__brand svg { width: 36px; height: 36px; flex: none; border-radius: 9px; }
+    .side__brand strong { display: block; font-size: 15px; letter-spacing: .04em; color: #FAF7EF; font-weight: 700; }
+    .side__brand small { display: block; font-size: 11.5px; color: #A9A492; margin-top: 2px; }
+    .side__label { font-size: 11px; letter-spacing: .14em; color: #8E8A7C; padding: 0 10px; }
+    .side__nav { display: grid; gap: 3px; }
+    .side__nav button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: #D9D3C2; text-align: left; font-size: 14px; transition: background .15s, color .15s; }
+    .side__nav button:hover { background: rgba(250, 247, 239, .08); color: #fff; }
+    .side__nav button.is-active { background: var(--gold); color: #1E2A1C; font-weight: 700; }
+    .side__nav .num { font-size: 11px; opacity: .7; font-variant-numeric: tabular-nums; }
+    .side__foot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid rgba(250, 247, 239, .14); font-size: 12px; color: #A9A492; line-height: 1.7; }
+    .side__foot a { color: #E9E3D2; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* 본문 */
+    .main { min-width: 0; display: flex; flex-direction: column; }
+    .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(18px, 3vw, 36px); background: rgba(250, 247, 239, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .topbar h1 { margin: 0; font-size: 19px; font-weight: 700; color: var(--forest-dark); }
+    .topbar__meta { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+    .topbar__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 1px solid transparent; font-size: 13.5px; font-weight: 500; background: var(--paper); color: var(--forest-dark); border-color: var(--line); transition: background .15s, transform .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--primary { background: var(--forest); color: #FAF7EF; border-color: var(--forest); }
+    .btn--primary:hover { background: var(--forest-dark); }
+    .btn--danger { color: #8C3B2E; border-color: #E4C6BE; background: #FBF4F1; }
+
+    .notice { margin: 18px clamp(18px, 3vw, 36px) 0; padding: 13px 16px; border: 1px solid var(--gold-soft); border-radius: 14px; background: #FBF5E7; color: #5C4620; font-size: 13px; line-height: 1.65; display: flex; gap: 10px; align-items: flex-start; }
+    .notice b { color: #4A3716; }
+    .content { padding: 20px clamp(18px, 3vw, 36px) 60px; display: grid; gap: 18px; max-width: 1080px; }
+
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 22px; box-shadow: 0 1px 2px rgba(20, 61, 34, .04), 0 10px 26px rgba(20, 61, 34, .05); }
+    .card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .card__head h2 { margin: 0; font-size: 15.5px; color: var(--forest-dark); font-weight: 700; }
+    .card__head .hint { font-size: 12px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+    .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field { display: grid; gap: 5px; min-width: 0; }
+    .field--full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+    .field input, .field textarea, .field select { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 13.5px; line-height: 1.55; transition: border-color .15s, box-shadow .15s; }
+    .field textarea { resize: vertical; min-height: 74px; }
+    .field input:focus, .field textarea:focus, .field select:focus { outline: 0; border-color: var(--forest); box-shadow: 0 0 0 3px rgba(30, 86, 49, .12); }
+    .field .help { font-size: 11.5px; color: #8A8678; }
+
+    .list { display: grid; gap: 14px; }
+    .item { border: 1px solid var(--line-soft); border-radius: 14px; background: var(--hanji); padding: 14px 14px 16px; }
+    .item__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .item__head strong { font-size: 13px; color: var(--forest-dark); }
+    .item__head .btn { padding: 5px 11px; font-size: 12px; }
+    .add { margin-top: 12px; }
+    .thumb { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .thumb img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+    .thumb span { font-size: 11.5px; color: #8A8678; word-break: break-all; }
+    .save-note { font-size: 12.5px; color: var(--muted); }
+    .toast { position: fixed; right: 20px; bottom: 20px; padding: 11px 16px; border-radius: 12px; background: var(--forest-dark); color: #FAF7EF; font-size: 13px; box-shadow: 0 12px 30px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
+    .toast.is-on { opacity: 1; transform: none; }
+    @media (max-width: 860px) {
+      .admin { grid-template-columns: 1fr; }
+      .side { position: static; height: auto; }
+      .grid, .grid--3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="admin">
+  <aside class="side">
+    <div class="side__brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#FAF7EF"/>
+        <circle cx="44" cy="18" r="6" fill="#D4A853"/>
+        <path d="M7 51 L22 24 L30 38 L36 31 L52 51 Z" fill="#1E5631"/>
+        <rect x="11" y="54" width="42" height="3.5" rx="1.75" fill="#D4A853"/>
+      </svg>
+      <span><strong>해볼락 홈페이지 관리자</strong><small>팀원용 간단 수정 화면 · 시안</small></span>
+    </div>
+    <div class="side__label">콘텐츠</div>
+    <nav class="side__nav" id="side-nav" aria-label="콘텐츠 섹션"></nav>
+    <div class="side__foot">
+      수정 후 <b>JSON 내려받기</b>로 <code>data/content.json</code>을 저장소에 올리면 홈페이지에 반영됩니다.<br>
+      <a href="../index.html" target="_blank" rel="noopener">사이트 미리보기 →</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="section-title">홈</h1>
+        <div class="topbar__meta" id="section-meta">data/content.json</div>
+      </div>
+      <div class="topbar__actions">
+        <button class="btn" type="button" id="btn-reset">되돌리기</button>
+        <button class="btn btn--primary" type="button" id="btn-download">JSON 내려받기</button>
+      </div>
+    </header>
+
+    <div class="notice">
+      <span aria-hidden="true">ℹ️</span>
+      <span><b>시안용 로컬 편집 화면입니다.</b> 이 화면은 <code>../data/content.json</code>을 불러와 문구·이미지를 고치고 JSON으로 내려받을 수 있습니다.
+      GitHub 저장소를 연결한 뒤에는 같은 <code>/admin/</code> 주소에서 <code>admin/config.yml</code>(Decap CMS) 기반 편집 화면으로 전환됩니다. 저장 방법은 <code>admin/README.md</code>를 참고하세요.</span>
+    </div>
+
+    <main class="content" id="content" aria-live="polite"></main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var state = null;
+  var original = null;
+  var active = 'home';
+  var dirty = false;
+
+  var contentEl = document.getElementById('content');
+  var navEl = document.getElementById('side-nav');
+  var titleEl = document.getElementById('section-title');
+  var metaEl = document.getElementById('section-meta');
+  var toastEl = document.getElementById('toast');
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function get(obj, path) {
+    return path.split('.').reduce(function (o, k) { return (o == null) ? undefined : o[k]; }, obj);
+  }
+  function set(obj, path, val) {
+    var keys = path.split('.');
+    var last = keys.pop();
+    var t = keys.reduce(function (o, k) { return o[k]; }, obj);
+    t[last] = val;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
+  }
+
+  /* ---------------- 입력 요소 만들기 ---------------- */
+  function fText(label, path, opt) {
+    opt = opt || {};
+    var v = get(state, path);
+    if (v == null) v = '';
+    var full = opt.full ? ' field--full' : '';
+    var help = opt.help ? '<span class="help">' + esc(opt.help) + '</span>' : '';
+    var control;
+    if (opt.textarea) {
+      control = '<textarea data-path="' + esc(path) + '" data-kind="' + (opt.kind || 'text') + '" rows="' + (opt.rows || 3) + '">' + esc(v) + '</textarea>';
+    } else {
+      control = '<input type="text" data-path="' + esc(path) + '" data-kind="' + (opt.kind || 'text') + '" value="' + esc(v) + '">';
+    }
+    return '<div class="field' + full + '"><label>' + esc(label) + '</label>' + control + help + '</div>';
+  }
+  function fLines(label, path, opt) {
+    opt = opt || {};
+    var v = (get(state, path) || []).join('\n');
+    return '<div class="field' + (opt.full ? ' field--full' : '') + '"><label>' + esc(label) + '</label>' +
+      '<textarea data-path="' + esc(path) + '" data-kind="lines" rows="' + (opt.rows || 4) + '">' + esc(v) + '</textarea>' +
+      '<span class="help">한 줄에 문단 하나씩 입력하세요.</span></div>';
+  }
+  function fImage(label, path, altPath) {
+    var v = get(state, path) || '';
+    var thumb = v ? '<img src="../' + esc(v) + '" alt="">' : '';
+    var html = '<div class="field field--full"><label>' + esc(label) + '</label>' +
+      '<input type="text" data-path="' + esc(path) + '" data-kind="image" value="' + esc(v) + '">' +
+      '<div class="thumb" data-thumb="' + esc(path) + '">' + thumb + '<span>' + esc(v || '이미지를 선택하세요 (assets/img/…)') + '</span></div></div>';
+    if (altPath) html += fText('이미지 설명 (alt)', altPath, { full: true });
+    return html;
+  }
+
+  /* ---------------- 섹션별 화면 ---------------- */
+  var SECTIONS = [
+    { id: 'home', label: '홈', render: renderHome },
+    { id: 'about', label: '해볼락 소개', render: renderAbout },
+    { id: 'artworks', label: 'J:IN ArtWorks', render: renderArtworks },
+    { id: 'local', label: '로컬 프로젝트', render: renderLocal },
+    { id: 'contact', label: '문의하기', render: renderContact },
+    { id: 'site', label: '기본 정보 · 연락처', render: renderSite }
+  ];
+
+  function card(title, hint, inner) {
+    return '<section class="card"><div class="card__head"><h2>' + esc(title) + '</h2><span class="hint">' + esc(hint || '') + '</span></div>' + inner + '</section>';
+  }
+  function itemHead(label, listPath, idx) {
+    return '<div class="item__head"><strong>' + esc(label) + ' #' + (idx + 1) + '</strong>' +
+      '<button class="btn btn--danger" type="button" data-remove="' + esc(listPath) + '" data-idx="' + idx + '">삭제</button></div>';
+  }
+  function addBtn(label, listPath, kind) {
+    return '<button class="btn add" type="button" data-add="' + esc(listPath) + '" data-add-kind="' + esc(kind) + '">+ ' + esc(label) + '</button>';
+  }
+
+  function renderHome() {
+    var s = 'home';
+    var html = '';
+    html += card('히어로', '홈 첫 화면',
+      '<div class="grid">' + fText('상단 문구 (eyebrow)', s + '.hero.eyebrow') + fText('제목', s + '.hero.title') +
+      fText('소개 문구', s + '.hero.subtitle', { full: true }) + '</div>');
+    var feat = '';
+    state.home.features.forEach(function (f, i) {
+      var p = s + '.features.' + i;
+      feat += '<div class="item">' + itemHead('피처', s + '.features', i) +
+        '<div class="grid">' + fText('제목', p + '.title') + fText('부제', p + '.lead') +
+        fText('설명', p + '.body', { textarea: true, full: true }) +
+        fText('링크 문구', p + '.link.label') + fText('링크 주소', p + '.link.href') +
+        fImage('이미지 경로', p + '.image', p + '.alt') + '</div></div>';
+    });
+    html += card('소개 피처', '홈의 3개 피처 카드', '<div class="list">' + feat + '</div>');
+    html += card('하단 문의 배너', '',
+      '<div class="grid">' + fText('제목', s + '.cta.title', { full: true }) +
+      fText('설명', s + '.cta.body', { textarea: true, full: true }) +
+      fText('버튼 문구', s + '.cta.link.label') + fText('버튼 주소', s + '.cta.link.href') + '</div>');
+    return html;
+  }
+
+  function renderAbout() {
+    var s = 'about';
+    var html = '';
+    html += card('페이지 상단', '',
+      '<div class="grid">' + fText('상단 문구 (eyebrow)', s + '.hero.eyebrow') + fText('제목', s + '.hero.title') + '</div>');
+    html += card('조직 소개', '',
+      fText('제목', s + '.intro.title', { full: true }) + fLines('본문 문단', s + '.intro.paragraphs', { full: true, rows: 5 }));
+    html += card('우리의 미션', '',
+      '<div class="grid">' + fText('상단 문구', s + '.mission.eyebrow') + fText('라벨', s + '.mission.title') +
+      fText('미션 문장', s + '.mission.statement', { textarea: true, full: true }) +
+      fText('보충 문장', s + '.mission.note', { full: true }) + '</div>');
+    var pil = '';
+    state.about.pillars.forEach(function (p, i) {
+      var q = s + '.pillars.' + i;
+      pil += '<div class="item">' + itemHead('핵심 가치', s + '.pillars', i) +
+        '<div class="grid">' + fText('제목', q + '.title') + fImage('아이콘 이미지', q + '.image', q + '.alt') +
+        fText('설명', q + '.body', { textarea: true, full: true }) + '</div></div>';
+    });
+    html += card('핵심 가치 3가지', '아이콘 · 제목 · 설명', '<div class="list">' + pil + '</div>' + addBtn('핵심 가치 추가', s + '.pillars', 'pillar'));
+    var hist = fText('제목', s + '.history.title', { full: true });
+    state.about.history.items.forEach(function (h, i) {
+      var q = s + '.history.items.' + i;
+      hist += '<div class="item">' + itemHead('연혁', s + '.history.items', i) +
+        '<div class="grid">' + fText('연도', q + '.year') + fText('제목', q + '.title') +
+        fText('설명', q + '.desc', { full: true }) + '</div></div>';
+    });
+    html += card('걸어온 길', '연혁 타임라인', '<div class="list">' + hist + '</div>');
+    html += card('미션을 실현하는 사업', '',
+      fText('제목', s + '.business.title', { full: true }) +
+      fLines('본문 문단', s + '.business.paragraphs', { full: true }) +
+      '<div class="grid">' + fText('링크 문구', s + '.business.link.label') + fText('링크 주소', s + '.business.link.href') + '</div>');
+    return html;
+  }
+
+  function renderArtworks() {
+    var s = 'artworks';
+    var html = '';
+    html += card('페이지 상단', '',
+      '<div class="grid">' + fText('상단 문구 (eyebrow)', s + '.hero.eyebrow') + fText('제목', s + '.hero.title') + '</div>');
+    html += card('브랜드 소개', '',
+      fText('제목', s + '.intro.title', { full: true }) + fLines('본문 문단', s + '.intro.paragraphs', { full: true }));
+    state.artworks.sections.forEach(function (sec, si) {
+      var sp = s + '.sections.' + si;
+      var inner = fText('섹션 제목', sp + '.title', { full: true });
+      inner += '<div class="list">';
+      sec.items.forEach(function (item, ii) {
+        var p = sp + '.items.' + ii;
+        inner += '<div class="item">' + itemHead('포트폴리오', sp + '.items', ii) +
+          '<div class="grid">' + fText('이름', p + '.title') + fText('분류 태그', p + '.tag') +
+          fText('설명', p + '.desc', { textarea: true, full: true }) +
+          fText('수상/강조 문구 (선택)', p + '.award') +
+          fImage('제품 사진', p + '.image', p + '.alt') + '</div></div>';
+      });
+      inner += '</div>' + addBtn('포트폴리오 항목 추가', sp + '.items', 'artwork');
+      html += card('섹션 ' + (si + 1) + ' — ' + sec.title, '포트폴리오 ' + sec.items.length + '개', inner);
+    });
+    return html;
+  }
+
+  function renderLocal() {
+    var s = 'local';
+    var html = '';
+    html += card('진안 버스 히어로', '',
+      '<div class="grid">' + fText('상단 문구 (eyebrow)', s + '.hero.eyebrow') + fText('제목 1줄', s + '.hero.title') +
+      fText('제목 2줄', s + '.hero.title2') + fText('소개 문구', s + '.hero.subtitle', { full: true }) +
+      fText('버튼 문구', s + '.hero.cta.label') + fText('버튼 주소', s + '.hero.cta.href') + '</div>');
+    html += card('왜 만들었나', '',
+      '<div class="grid">' + fText('상단 문구', s + '.why.eyebrow') + fText('제목', s + '.why.title') + '</div>' +
+      fLines('본문 문단', s + '.why.paragraphs', { full: true, rows: 3 }));
+    var feat = '<div class="grid">' + fText('상단 문구', s + '.features.eyebrow') + fText('제목', s + '.features.title') + '</div><div class="list">';
+    state.local.features.items.forEach(function (item, i) {
+      var p = s + '.features.items.' + i;
+      feat += '<div class="item">' + itemHead('기능', s + '.features.items', i) +
+        '<div class="grid">' + fText('제목', p + '.title') +
+        fText('설명', p + '.desc', { textarea: true, full: true }) +
+        fImage('스크린샷 이미지', p + '.image', p + '.alt') + '</div></div>';
+    });
+    feat += '</div>' + addBtn('기능 추가', s + '.features.items', 'localfeature');
+    html += card('주요 기능 4컷', '스크린샷 카드', feat);
+    var exp = '<div class="grid">' + fText('상단 문구', s + '.expansion.eyebrow') + fText('제목', s + '.expansion.title') + '</div><div class="list">';
+    state.local.expansion.items.forEach(function (item, i) {
+      var p = s + '.expansion.items.' + i;
+      exp += '<div class="item">' + itemHead('항목', s + '.expansion.items', i) +
+        '<div class="grid">' + fText('제목', p + '.title') + fText('설명', p + '.desc', { textarea: true, full: true }) +
+        fText('연락처 문구 (선택)', p + '.contact', { full: true }) + '</div></div>';
+    });
+    exp += '</div>' + addBtn('항목 추가', s + '.expansion.items', 'expansion');
+    html += card('협력 및 확장', '', exp);
+    html += card('출처 안내', '', fText('출처 문구', s + '.note', { textarea: true, full: true }));
+    return html;
+  }
+
+  function renderContact() {
+    var s = 'contact';
+    return card('문의하기 문구', '',
+      '<div class="grid">' + fText('상단 문구 (eyebrow)', s + '.hero.eyebrow') + fText('제목', s + '.hero.title') +
+      fText('강조 문장', s + '.intro.title', { full: true }) +
+      fText('설명', s + '.intro.body', { textarea: true, full: true }) +
+      fText('연락처 제목', s + '.contactTitle') + '</div>') +
+      '<div class="notice" style="margin:0"><span aria-hidden="true">💡</span><span>전화·이메일·주소는 <b>기본 정보 · 연락처</b> 섹션에서 고칩니다.</span></div>';
+  }
+
+  function renderSite() {
+    var s = 'site';
+    return card('기본 정보 · 연락처', '푸터와 문의하기에 함께 표시됩니다',
+      '<div class="grid">' +
+      fText('영문 이름', s + '.name') + fText('기관 이름', s + '.org') +
+      fText('대표자', s + '.ceo') + fText('사업자등록번호', s + '.businessNumber') +
+      fText('전화', s + '.phone') + fText('이메일', s + '.email') +
+      fText('주소', s + '.address', { full: true }) +
+      fText('홈페이지 주소', s + '.url') + fText('진안 버스 링크', s + '.jinanBusUrl') +
+      fText('사이트 소개 (검색·공유용)', s + '.description', { textarea: true, full: true }) +
+      fText('저작권 문구', s + '.copyright') + fText('공유 이미지 경로 (OG)', s + '.ogImage') +
+      fText('지도 삽입 주소', s + '.mapEmbed', { textarea: true, full: true }) +
+      '</div>');
+  }
+
+  /* ---------------- 렌더링 & 이벤트 ---------------- */
+  function renderNav() {
+    navEl.innerHTML = SECTIONS.map(function (sec) {
+      var activeCls = sec.id === active ? ' class="is-active"' : '';
+      return '<button type="button" data-section="' + sec.id + '"' + activeCls + '>' + esc(sec.label) + '</button>';
+    }).join('');
+  }
+
+  function render() {
+    renderNav();
+    var sec = SECTIONS.find(function (x) { return x.id === active; });
+    titleEl.textContent = sec.label;
+    metaEl.textContent = 'data/content.json' + (dirty ? ' · 저장되지 않은 변경사항' : '');
+    contentEl.innerHTML = sec.render();
+  }
+
+  function newItem(kind) {
+    if (kind === 'pillar') return { title: '새 핵심 가치', body: '', image: 'assets/img/about-business.png', alt: '' };
+    if (kind === 'artwork') return { id: 'item-' + Date.now(), title: '새 포트폴리오', tag: '', desc: '', image: 'assets/img/item-bbapbbap.webp', alt: '' };
+    if (kind === 'localfeature') return { title: '새 기능', desc: '', image: 'assets/img/bus-shot-1.png', alt: '' };
+    if (kind === 'expansion') return { title: '새 항목', desc: '' };
+    return {};
+  }
+
+  contentEl.addEventListener('input', function (e) {
+    var t = e.target.closest('[data-path]');
+    if (!t) return;
+    var path = t.dataset.path;
+    var kind = t.dataset.kind || 'text';
+    var val = t.value;
+    if (kind === 'lines') {
+      val = val.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    }
+    set(state, path, val);
+    dirty = true;
+    metaEl.textContent = 'data/content.json · 저장되지 않은 변경사항';
+    if (kind === 'image') {
+      var box = contentEl.querySelector('[data-thumb="' + path + '"]');
+      if (box) {
+        box.innerHTML = (val ? '<img src="../' + esc(val) + '" alt="">' : '') + '<span>' + esc(val) + '</span>';
+      }
+    }
+  });
+
+  contentEl.addEventListener('click', function (e) {
+    var rm = e.target.closest('[data-remove]');
+    if (rm) {
+      var listPath = rm.dataset.remove;
+      var idx = parseInt(rm.dataset.idx, 10);
+      get(state, listPath).splice(idx, 1);
+      dirty = true;
+      render();
+      return;
+    }
+    var add = e.target.closest('[data-add]');
+    if (add) {
+      var lp = add.dataset.add;
+      get(state, lp).push(newItem(add.dataset.addKind));
+      dirty = true;
+      render();
+      toast('항목을 추가했습니다. 아래에서 내용을 입력하세요.');
+    }
+  });
+
+  navEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-section]');
+    if (!b) return;
+    active = b.dataset.section;
+    render();
+    window.scrollTo({ top: 0 });
+  });
+
+  document.getElementById('btn-download').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(state, null, 2) + '\n'], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'content.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    dirty = false;
+    metaEl.textContent = 'data/content.json';
+    toast('content.json을 내려받았습니다.');
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    state = clone(original);
+    dirty = false;
+    render();
+    toast('처음 상태로 되돌렸습니다.');
+  });
+
+  fetch('../data/content.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (data) {
+    state = data;
+    original = clone(data);
+    render();
+  }).catch(function (err) {
+    contentEl.innerHTML = '<div class="notice"><span aria-hidden="true">⚠️</span><span>data/content.json을 불러오지 못했습니다 (' + esc(err.message) + '). 로컬 서버(예: <code>python3 -m http.server</code>)로 열어 주세요.</span></div>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block main %}
+<main id="main">
+  <section class="hero-home">
+    <div class="hero-home__deco" aria-hidden="true">
+      <svg viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="470" cy="86" r="46" fill="#D4A853" fill-opacity=".28"/>
+        <path d="M40 420 C120 330 190 250 280 190 C330 157 380 150 430 190 C470 222 520 300 600 420" stroke="#1E5631" stroke-opacity=".22" stroke-width="2"/>
+        <path d="M120 420 C190 340 250 280 320 240 C360 218 410 226 450 270 C490 314 540 370 600 420" stroke="#1E5631" stroke-opacity=".16" stroke-width="2"/>
+        <path d="M0 420 C70 370 130 330 200 310 C260 293 320 300 380 340 C430 373 480 410 520 420" stroke="#B58B4C" stroke-opacity=".3" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="container hero-home__inner">
+      <p class="eyebrow reveal">{{ home.hero.eyebrow }}</p>
+      <h1 class="hero-home__title reveal">{{ home.hero.title }}</h1>
+      <span class="rule rule--gold reveal" aria-hidden="true"></span>
+      <p class="hero-home__sub reveal">{{ home.hero.subtitle }}</p>
+      <div class="hero-home__actions reveal">
+        <a class="btn btn--primary" href="about.html">해볼락 소개</a>
+        <a class="btn btn--ghost" href="artworks.html">J:IN ArtWorks</a>
+      </div>
+    </div>
+    <a class="hero-home__scroll" href="#feature-haebollag" aria-label="아래로 이동">
+      <span aria-hidden="true"></span>
+    </a>
+  </section>
+
+  {% for f in home.features %}
+  <section class="section feature feature--{{ f.id }} feature--{{ f.type }}" id="feature-{{ f.id }}">
+    <div class="container feature__grid">
+      {% if f.type == 'media' %}
+      <figure class="feature__media reveal">
+        <img src="{{ f.image }}" alt="{{ f.alt }}" loading="lazy" decoding="async"
+             {% if f.id == 'artworks' %}width="1280" height="919"{% else %}width="1280" height="736"{% endif %}>
+      </figure>
+      {% endif %}
+      {% if f.type == 'statement' %}
+      <div class="feature__head reveal">
+        <span class="feature__index" aria-hidden="true">01</span>
+        <h2 class="feature__title feature__title--xl">{{ f.title }}</h2>
+      </div>
+      <div class="feature__copy reveal">
+        <p class="feature__lead">{{ f.lead }}</p>
+        <p class="feature__body">{{ f.body }}</p>
+        <a class="arrow-link" href="{{ f.link.href }}">{{ f.link.label }} <span aria-hidden="true">→</span></a>
+      </div>
+      {% else %}
+      <div class="feature__copy reveal">
+        <h2 class="feature__title">{{ f.title }}</h2>
+        <p class="feature__lead">{{ f.lead }}</p>
+        <p class="feature__body">{{ f.body }}</p>
+        <a class="arrow-link" href="{{ f.link.href }}">{{ f.link.label }} <span aria-hidden="true">→</span></a>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <section class="band band--forest band--cta">
+    <div class="container band__inner reveal">
+      <span class="band__ornament" aria-hidden="true"></span>
+      <h2 class="band__title">{{ home.cta.title }}</h2>
+      <p class="band__body">{{ home.cta.body }}</p>
+      <a class="btn btn--cream" href="{{ home.cta.link.href }}">{{ home.cta.link.label }} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block main %}
+<main id="main">
+  <section class="page-hero page-hero--forest">
+    <div class="container">
+      <p class="eyebrow eyebrow--light reveal">{{ local.hero.eyebrow }}</p>
+      <h1 class="page-hero__title page-hero__title--display reveal">
+        <span>{{ local.hero.title }}</span>
+        <span>{{ local.hero.title2 }}</span>
+      </h1>
+      <p class="page-hero__sub reveal">{{ local.hero.subtitle }}</p>
+      <div class="page-hero__actions reveal">
+        <a class="btn btn--cream" href="{{ local.hero.cta.href }}" target="_blank" rel="noopener">{{ local.hero.cta.label }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--why">
+    <div class="container intro-grid">
+      <div class="reveal">
+        <p class="eyebrow">{{ local.why.eyebrow }}</p>
+        <h2 class="section-title">{{ local.why.title }}</h2>
+      </div>
+      <div class="prose reveal">
+        {% for p in local.why.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--features">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">{{ local.features.eyebrow }}</p>
+        <h2 class="section-title">{{ local.features.title }}</h2>
+      </header>
+      <div class="feature-cards">
+        {% for item in local.features["items"] %}
+        <article class="feature-card reveal">
+          <figure class="feature-card__media">
+            <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" width="390" height="390">
+          </figure>
+          <h3 class="feature-card__title">{{ item.title }}</h3>
+          <p class="feature-card__desc">{{ item.desc }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--expansion">
+    <div class="container intro-grid">
+      <div class="reveal">
+        <p class="eyebrow">{{ local.expansion.eyebrow }}</p>
+        <h2 class="section-title">{{ local.expansion.title }}</h2>
+      </div>
+      <ul class="expansion-list">
+        {% for item in local.expansion["items"] %}
+        <li class="expansion-item reveal">
+          <h3 class="expansion-item__title">{{ item.title }}</h3>
+          <p class="expansion-item__desc">{{ item.desc }}{% if item.contact %} <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a>{% endif %}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--note">
+    <div class="container">
+      <p class="source-note reveal">{{ local.note }}</p>
+      <div class="section--note__action reveal">
+        <a class="btn btn--primary" href="{{ local.hero.cta.href }}" target="_blank" rel="noopener">{{ local.hero.cta.label }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
