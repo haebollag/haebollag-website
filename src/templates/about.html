@@ -8,11 +8,14 @@
     </div>
   </section>
 
+  {# PC(901px 이상)에서만 쉼표 뒤에 줄바꿈을 넣을 위치 — 모바일에서는 <br class="pc-br">가 숨겨져 원래 줄바꿈 그대로 #}
+  {# 문단 순번(0부터): 1 = 두 번째 문단 '있지만, ', 2 = 세 번째 문단 '연결하며, ' #}
+  {% set intro_pc_breaks = {1: '있지만, ', 2: '연결하며, '} %}
   <section class="section section--intro">
     <div class="container intro-grid">
       <h2 class="section-title reveal">{{ about.intro.title }}</h2>
-      <div class="prose reveal">
-        {% for p in about.intro.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      <div class="prose intro-body reveal">
+        {% for p in about.intro.paragraphs %}{% set br = intro_pc_breaks.get(loop.index0) %}{% if br and br in p %}{% set parts = p.split(br, 1) %}<p>{{ parts[0] }}{{ br }}<br class="pc-br">{{ parts[1] }}</p>{% else %}<p>{{ p }}</p>{% endif %}{% endfor %}
       </div>
     </div>
   </section>

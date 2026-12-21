@@ -964,6 +964,15 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
   /* 문의하기 연락처: PC에서는 주소가 한 줄에 들어가도록 왼쪽 칸을 조금 넓힘 */
   .contact-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
 
+  /* 해볼락 소개 본문: '있지만,'·'연결하며,' 뒤 PC 쉼표 줄바꿈으로 내려간
+     '청년들이 … 있습니다.'가 1024~1440px에서 한 줄에 머물도록
+     제목 칸은 제목 글자폭만큼(auto)만 쓰고 본문 칸을 넓게 가져간다. */
+  .section--intro .intro-grid {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(24px, 3.4vw, 48px);
+  }
+  .intro-body { max-width: none; }
+
   /* PC 본문: 마지막 한 단어만 떨어지는 고아줄 방지 + 짧은 문단 균형 줄바꿈.
      balance를 지원하지 않는 브라우저는 앞의 pretty를 사용한다. */
   .prose p,
