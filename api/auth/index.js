@@ -47,10 +47,19 @@ module.exports = async function (context, req) {
     status: 302,
     headers: {
       Location: `https://github.com/login/oauth/authorize?${params.toString()}`,
-      // Azure Static Web Apps는 SameSite 속성이 붙은 Set-Cookie를 떨어뜨릴 수 있어 생략합니다.
-      // (브라우저 기본값 Lax → GitHub에서 돌아오는 최상위 GET 리다이렉트에는 그대로 전송됩니다.)
-      'Set-Cookie': `haebollag_oauth_state=${state}; Path=/api/callback; HttpOnly; Secure; Max-Age=600`,
       'Cache-Control': 'no-store',
     },
+    // Azure Functions(Node v3)은 headers의 Set-Cookie 대신 cookies 배열로 쿠키를 내보냅니다.
+    // (Static Web Apps 프록시는 SameSite 속성이 붙은 Set-Cookie를 떨어뜨리므로 생략 → 브라우저 기본 Lax)
+    cookies: [
+      {
+        name: 'haebollag_oauth_state',
+        value: state,
+        path: '/api/callback',
+        maxAge: 600,
+        httpOnly: true,
+        secure: true,
+      },
+    ],
   };
 };
