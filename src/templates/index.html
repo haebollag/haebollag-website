@@ -2,23 +2,21 @@
 {% block main %}
 <main id="main">
   <section class="hero-home">
-    <div class="hero-home__deco" aria-hidden="true">
-      <svg viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="470" cy="86" r="46" fill="#D4A853" fill-opacity=".28"/>
-        <path d="M40 420 C120 330 190 250 280 190 C330 157 380 150 430 190 C470 222 520 300 600 420" stroke="#1E5631" stroke-opacity=".22" stroke-width="2"/>
-        <path d="M120 420 C190 340 250 280 320 240 C360 218 410 226 450 270 C490 314 540 370 600 420" stroke="#1E5631" stroke-opacity=".16" stroke-width="2"/>
-        <path d="M0 420 C70 370 130 330 200 310 C260 293 320 300 380 340 C430 373 480 410 520 420" stroke="#B58B4C" stroke-opacity=".3" stroke-width="2"/>
-      </svg>
-    </div>
     <div class="container hero-home__inner">
-      <p class="eyebrow reveal">{{ home.hero.eyebrow }}</p>
-      <h1 class="hero-home__title reveal">{{ home.hero.title }}</h1>
-      <span class="rule rule--gold reveal" aria-hidden="true"></span>
-      <p class="hero-home__sub reveal">{{ home.hero.subtitle }}</p>
-      <div class="hero-home__actions reveal">
-        <a class="btn btn--primary" href="about.html">해볼락 소개</a>
-        <a class="btn btn--ghost" href="artworks.html">J:IN ArtWorks</a>
+      <div class="hero-home__copy">
+        <p class="eyebrow reveal">{{ home.hero.eyebrow }}</p>
+        <h1 class="hero-home__title reveal">{{ home.hero.title }}</h1>
+        <span class="rule rule--gold reveal" aria-hidden="true"></span>
+        <p class="hero-home__sub reveal">{{ home.hero.subtitle }}</p>
+        <div class="hero-home__actions reveal">
+          <a class="btn btn--primary" href="about.html">해볼락 소개</a>
+          <a class="btn btn--ghost" href="artworks.html">J:IN ArtWorks</a>
+          <a class="btn btn--ghost" href="local.html">로컬 프로젝트</a>
+        </div>
       </div>
+      <figure class="hero-home__visual reveal" aria-hidden="true">
+        <img src="assets/img/hero-visual.webp" alt="" width="1000" height="720" fetchpriority="high" decoding="async">
+      </figure>
     </div>
     <a class="hero-home__scroll" href="#feature-haebollag" aria-label="아래로 이동">
       <span aria-hidden="true"></span>

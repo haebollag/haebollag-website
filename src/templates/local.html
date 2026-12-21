@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block main %}
 <main id="main">
-  <section class="page-hero page-hero--forest">
+  <section class="page-hero page-hero--forest page-hero--local">
     <div class="container">
       <p class="eyebrow eyebrow--light reveal">{{ local.hero.eyebrow }}</p>
       <h1 class="page-hero__title page-hero__title--display reveal">
@@ -12,6 +12,11 @@
       <div class="page-hero__actions reveal">
         <a class="btn btn--cream" href="{{ local.hero.cta.href }}" target="_blank" rel="noopener">{{ local.hero.cta.label }} <span aria-hidden="true">→</span></a>
       </div>
+      <ul class="local-stats reveal" aria-label="진안 버스 한눈에">
+        {% for st in local.hero.stats %}
+        <li class="local-stat"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></li>
+        {% endfor %}
+      </ul>
     </div>
   </section>
 
@@ -27,20 +32,41 @@
     </div>
   </section>
 
-  <section class="section section--features">
+  <section class="section section--features local-features">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">{{ local.features.eyebrow }}</p>
         <h2 class="section-title">{{ local.features.title }}</h2>
       </header>
-      <div class="feature-cards">
+      <div class="phone-cards">
         {% for item in local.features["items"] %}
-        <article class="feature-card reveal">
-          <figure class="feature-card__media">
-            <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" width="390" height="390">
+        <article class="phone-card reveal">
+          <figure class="phone-card__media">
+            <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async" width="780" height="1688">
           </figure>
-          <h3 class="feature-card__title">{{ item.title }}</h3>
-          <p class="feature-card__desc">{{ item.desc }}</p>
+          <div class="phone-card__body">
+            <span class="phone-card__num" aria-hidden="true">{{ item.num }}</span>
+            <h3 class="feature-card__title">{{ item.title }}</h3>
+            <p class="feature-card__desc">{{ item.desc }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sources">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">{{ local.sources.eyebrow }}</p>
+        <h2 class="section-title">{{ local.sources.title }}</h2>
+      </header>
+      <div class="source-cards">
+        {% for item in local.sources["items"] %}
+        <article class="source-card reveal">
+          <span class="source-card__num" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
+          <h3 class="source-card__title">{{ item.title }}</h3>
+          <p class="source-card__desc">{{ item.desc }}</p>
         </article>
         {% endfor %}
       </div>

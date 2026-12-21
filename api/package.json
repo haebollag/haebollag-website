@@ -1,0 +1,6 @@
+{
+  "name": "haebollag-website-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "해볼락 홈페이지 /admin/ Decap CMS용 GitHub OAuth 중계 (Azure Static Web Apps managed functions)"
+}

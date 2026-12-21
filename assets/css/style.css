@@ -210,7 +210,7 @@ button { font: inherit; }
   min-height: var(--header-h);
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; flex: none; }
-.brand__mark { width: 38px; height: 38px; border-radius: 10px; flex: none; }
+.brand__mark { width: 38px; height: 38px; object-fit: contain; flex: none; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand__name {
   font-family: var(--font-display);
@@ -285,15 +285,28 @@ button { font: inherit; }
     radial-gradient(900px 520px at -10% 110%, rgba(30, 86, 49, .08), transparent 60%),
     var(--hanji);
 }
-.hero-home__deco {
-  position: absolute;
-  right: -50px;
-  bottom: -34px;
-  width: min(640px, 72vw);
+.hero-home__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+.hero-home__copy { position: relative; z-index: 1; min-width: 0; }
+.hero-home__visual {
+  margin: 0;
+  justify-self: end;
+  align-self: center;
+  width: min(100%, 520px);
   pointer-events: none;
 }
-.hero-home__deco svg { width: 100%; height: auto; }
-.hero-home__inner { position: relative; z-index: 1; }
+.hero-home__visual img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 30px rgba(20, 61, 34, .10));
+}
 .hero-home .eyebrow { letter-spacing: -.02em; }
 .hero-home__title {
   margin-top: 14px;
@@ -719,6 +732,109 @@ button { font: inherit; }
 }
 .feature-card__desc { margin-top: 8px; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
 
+/* 진안 버스 로컬 프로젝트 — 숫자 요약 · 폰 화면 카드 · 데이터 출처 카드 */
+.local-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px);
+  max-width: 820px;
+  margin-top: clamp(28px, 3.4vw, 42px);
+}
+.local-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px 15px;
+  border: 1px solid rgba(250, 247, 239, .2);
+  border-radius: 16px;
+  background: rgba(250, 247, 239, .07);
+}
+.local-stat strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.3vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: #FBF8EF;
+}
+.local-stat span { font-size: 12.5px; line-height: 1.4; color: #C8D6C7; }
+
+.phone-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 26px);
+}
+.phone-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 22px);
+  padding: clamp(12px, 1.4vw, 18px);
+  border: 1px solid var(--line-soft);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+.phone-card__media {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: #F3EEE2;
+  box-shadow: 0 14px 30px rgba(20, 61, 34, .13);
+}
+.phone-card__media img { width: 100%; height: auto; display: block; }
+.phone-card__body { min-width: 0; padding-right: 4px; }
+.phone-card__num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .06em;
+  color: var(--gold);
+}
+.phone-card .feature-card__title { margin-top: 6px; font-size: 18px; line-height: 1.45; }
+.phone-card .feature-card__desc { margin-top: 8px; font-size: 14.5px; line-height: 1.72; }
+
+.section--sources { background: var(--hanji); }
+.source-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+.source-card {
+  padding: clamp(20px, 2.2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+.source-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .02em;
+  color: #6B4E1F;
+}
+.source-card__title {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  color: var(--forest-dark);
+  text-wrap: balance;
+}
+.source-card__desc { margin-top: 8px; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
+
 .expansion-list { display: grid; gap: 14px; }
 .expansion-item {
   padding: 22px 24px;
@@ -813,7 +929,15 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
   border-bottom: 1px solid rgba(250, 247, 239, .14);
 }
 .footer-brand { display: inline-flex; align-items: center; gap: 12px; }
-.footer-brand__mark { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.footer-brand__mark {
+  width: 42px;
+  height: 42px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--hanji);
+  object-fit: contain;
+  flex: none;
+}
 .footer-brand strong {
   display: block;
   font-family: var(--font-display);
@@ -862,6 +986,13 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
   .primary-nav a::after { display: none; }
   .primary-nav a.is-active { color: var(--forest); }
 
+  .hero-home__inner { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .hero-home__visual { justify-self: center; width: min(78vw, 380px); }
+  .local-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phone-cards { grid-template-columns: minmax(0, 1fr); }
+  .phone-card { grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr); }
+  .source-cards { grid-template-columns: minmax(0, 1fr); }
+
   .intro-grid,
   .feature__grid,
   .feature--statement .feature__grid,
@@ -881,6 +1012,10 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
   .cards { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .feature-cards { grid-template-columns: minmax(0, 1fr); }
   .brand__mark { width: 34px; height: 34px; }
+  .hero-home__visual { width: min(76vw, 320px); }
+  .phone-card { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 14px 14px 20px; }
+  .phone-card__media { width: min(62vw, 230px); margin-inline: auto; }
+  .phone-card .feature-card__title { margin-top: 4px; }
   .brand__name { font-size: 18px; }
   .brand__sub { display: none; }
   .prose p { font-size: 16.5px; }

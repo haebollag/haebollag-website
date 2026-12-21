@@ -41,7 +41,7 @@ VIEWPORTS = {"desktop": {"width": 1440, "height": 900}, "mobile": {"width": 390,
 ORPHAN_JS = r"""
 () => {
   const blocks = document.querySelectorAll(
-    'p, h1, h2, h3, h4, .eyebrow, .card__tag, .arrow-link, .btn, .contact-item__value, .feature-card__title, .timeline__title, .expansion-item__title, .portfolio__title, .section-title, .band__statement, .band__title, .contact-statement'
+    'p, h1, h2, h3, h4, .eyebrow, .card__tag, .arrow-link, .btn, .contact-item__value, .feature-card__title, .timeline__title, .expansion-item__title, .portfolio__title, .section-title, .band__statement, .band__title, .contact-statement, .source-card__title'
   );
   const out = [];
   for (const el of blocks) {
@@ -231,7 +231,9 @@ def main() -> int:
                     page.screenshot(path=str(PREVIEW / f"{vp_name}-{name}-hero.png"))
                     page.screenshot(path=str(PREVIEW / f"{vp_name}-{name}.png"), full_page=True)
                 else:
-                    page.wait_for_selector(".card", timeout=10000)
+                    # Decap CMS (admin/index.html) — CDN 스크립트가 마운트하는 #nc-root 확인
+                    page.wait_for_selector("#nc-root", timeout=15000)
+                    page.wait_for_timeout(1800)
                     page.screenshot(path=str(PREVIEW / f"{vp_name}-admin.png"), full_page=(vp_name == "desktop"))
 
                 # mobile nav test on home
