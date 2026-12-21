@@ -79,6 +79,7 @@ python3 tools/verify.py
 - 2026-12-21: 전체 `Paperlogy` 폰트 적용 후 재검증 — 5개 페이지 모바일(390×844)·데스크톱(1280×800) 모두 **broken image 0 / orphan 0 / overflow 0 / console error 0 / failed request 0**, Paperlogy 5개 굵기 모두 로드 확인. 스크린샷 `preview/paperlogy-{mobile,desktop}-*.png`
 - 2026-12-21 (라이브 https://witty-wave-048b82e10.4.azurestaticapps.net/) — 5개 페이지 + `/admin/` 데스크톱(1440×900)·모바일(390×844) 모두 HTTP 200 · broken image 0 · overflow 0 · console error 0 · failed request 0 · Paperlogy 5굵기 로드 확인. 결과 `preview/live-2026-12-21/verify-results.json`, 스크린샷 `preview/live-2026-12-21/`
 - 2026-12-21: `local.html` 3번째 기능 카드·홈 진안 버스 4컷을 현재 라이브 앱(3D 클레이 히어로 · 시간대 인사 · `큰 글씨` · `🗺️ 지도 보기` · `자주 찾는 정류장`) 기준으로 최신화.
+- 2026-12-21: `J:IN ArtWorks` 포트폴리오를 **의뢰 제작 보드게임**(한 배를 탔다·나비의 숲) / **자체 제작·판매 보드게임**(포포팡·뾱뾱이 탐험대·진안, 어디까지 가봤니?·마이산이 아니야!·J's 여행 크리에이터스) / **3D 제품 · 그림지도 · 굿즈** 3개 섹션으로 재편성. 섹션별 구분 배지·부제(`badge`·`subtitle`, `/admin/` 스키마에 선택 필드로 추가) 반영 후 `tools/verify.py`: 5개 페이지+관리자 모두 **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0** (`PROBLEMS 0`).
 - 2026-12-21 (이번 개편): 주사위 로고(`assets/img/logo-cube.webp`)+파비콘, 홈 히어로 3D 오브제(`hero-visual.webp`)+`로컬 프로젝트` 버튼, `local.html` 전면 재구성(390×844@2x 새 스크린샷 4컷 `bus-shot-{1..4}.webp`·`home-jinanbus.webp`), `/admin/` Decap CMS+OAuth+자동 빌드 후 로컬 `tools/verify.py`: 5개 페이지+Decap 관리자 모두 **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0**.
 
 ## 디자인 메모

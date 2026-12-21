@@ -41,7 +41,7 @@ VIEWPORTS = {"desktop": {"width": 1440, "height": 900}, "mobile": {"width": 390,
 ORPHAN_JS = r"""
 () => {
   const blocks = document.querySelectorAll(
-    'p, h1, h2, h3, h4, .eyebrow, .card__tag, .arrow-link, .btn, .contact-item__value, .feature-card__title, .timeline__title, .expansion-item__title, .portfolio__title, .section-title, .band__statement, .band__title, .contact-statement, .source-card__title'
+    'p, h1, h2, h3, h4, .eyebrow, .card__tag, .arrow-link, .btn, .contact-item__value, .feature-card__title, .timeline__title, .expansion-item__title, .portfolio__title, .portfolio__badge, .portfolio__subtitle, .section-title, .band__statement, .band__title, .contact-statement, .source-card__title'
   );
   const out = [];
   for (const el of blocks) {

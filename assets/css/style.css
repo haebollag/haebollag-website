@@ -643,21 +643,46 @@ button { font: inherit; }
    -------------------------------------------------------------------------- */
 .section--brand { background: var(--hanji-deep); }
 .portfolio { background: var(--hanji); }
+.portfolio--commissioned { background: var(--paper); border-top: 1px solid var(--line-soft); }
 .portfolio--products { background: var(--paper); border-top: 1px solid var(--line-soft); }
+.portfolio--commissioned .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .portfolio__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   margin-bottom: clamp(26px, 3.6vw, 42px);
 }
-.portfolio__ornament { flex: none; width: 28px; height: 2px; border-radius: 2px; background: var(--gold); }
+.portfolio__ornament { flex: none; width: 28px; height: 2px; margin-top: 14px; border-radius: 2px; background: var(--gold); }
+.portfolio__heading { min-width: 0; }
+.portfolio__badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #5C4620;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+.portfolio--commissioned .portfolio__badge { background: var(--forest); color: #FAF7EF; }
 .portfolio__title {
+  margin-top: 10px;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(26px, 3.2vw, 36px);
   line-height: 1.35;
   letter-spacing: -.02em;
   color: var(--forest-dark);
+  text-wrap: balance;
+}
+.portfolio__subtitle {
+  margin-top: 8px;
+  font-size: clamp(15px, 1.4vw, 16.5px);
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: balance;
 }
 .cards {
   display: grid;
@@ -1081,7 +1106,8 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
 
 @media (max-width: 620px) {
   body { font-size: 16px; line-height: 1.75; }
-  .cards { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .cards,
+  .portfolio--commissioned .cards { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .feature-cards { grid-template-columns: minmax(0, 1fr); }
   .brand__mark { width: 34px; height: 34px; }
   .hero-home__visual { width: min(76vw, 320px); }

@@ -22,7 +22,15 @@
     <div class="container">
       <header class="portfolio__head reveal">
         <span class="portfolio__ornament" aria-hidden="true"></span>
-        <h2 class="portfolio__title">{{ sec.title }}</h2>
+        <div class="portfolio__heading">
+          {% if sec.badge %}
+          <p class="portfolio__badge">{{ sec.badge }}</p>
+          {% endif %}
+          <h2 class="portfolio__title">{{ sec.title }}</h2>
+          {% if sec.subtitle %}
+          <p class="portfolio__subtitle">{{ sec.subtitle }}</p>
+          {% endif %}
+        </div>
       </header>
       <div class="cards">
         {% for item in sec["items"] %}

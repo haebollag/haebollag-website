@@ -252,7 +252,9 @@ collections:
                 summary: "{{fields.title}}"
                 fields:
                   - { name: id, label: 식별자, widget: string }
+                  - { name: badge, label: "구분 배지 (예: 의뢰 제작)", widget: string, required: false }
                   - { name: title, label: 섹션 제목, widget: string }
+                  - { name: subtitle, label: 짧은 부제, widget: string, required: false }
                   - name: items
                     label: 항목
                     widget: list
