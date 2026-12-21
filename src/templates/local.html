@@ -28,7 +28,11 @@
     <div class="container intro-grid">
       <div class="reveal">
         <p class="eyebrow">{{ local.why.eyebrow }}</p>
-        <h2 class="section-title">{{ local.why.title }}</h2>
+        {# PC(901px 이상)에서만 '몰라도,' 뒤에 줄바꿈 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
+        {# '출발·도착만'은 모바일에서도 쪼개지지 않게 .nowrap으로 감싼다 #}
+        {% set why_parts = local.why.title.split('몰라도, ', 1) %}
+        {% set why_tail = why_parts[1].split('출발·도착만', 1) if why_parts|length == 2 else [] %}
+        <h2 class="section-title">{% if why_parts|length == 2 %}{{ why_parts[0] }}몰라도,<br class="pc-br"> {% if why_tail|length == 2 %}{{ why_tail[0] }}<span class="nowrap">출발·도착만</span>{{ why_tail[1] }}{% else %}{{ why_parts[1] }}{% endif %}{% else %}{{ local.why.title }}{% endif %}</h2>
       </div>
       <div class="prose reveal">
         {% for p in local.why.paragraphs %}<p>{{ p }}</p>{% endfor %}

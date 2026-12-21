@@ -23,7 +23,7 @@
   <section class="band band--forest band--mission">
     <div class="container band__inner reveal">
       <p class="eyebrow eyebrow--light">{{ about.mission.eyebrow }}</p>
-      <p class="band__kicker">{{ about.mission.title }}</p>
+      {% if about.mission.title %}<p class="band__kicker">{{ about.mission.title }}</p>{% endif %}
       <h2 class="band__statement">{{ about.mission.statement }}</h2>
       <p class="band__note">{{ about.mission.note }}</p>
     </div>
@@ -65,7 +65,7 @@
         <div class="prose">
           {% for p in about.business.paragraphs %}<p>{{ p }}</p>{% endfor %}
         </div>
-        <a class="arrow-link" href="{{ about.business.link.href }}">{{ about.business.link.label }} <span aria-hidden="true">→</span></a>
+        {% if about.business.link %}<a class="arrow-link" href="{{ about.business.link.href }}">{{ about.business.link.label }} <span aria-hidden="true">→</span></a>{% endif %}
       </div>
     </div>
   </section>
