@@ -4,8 +4,10 @@
   <section class="hero-home">
     <div class="container hero-home__inner">
       <div class="hero-home__copy">
-        <p class="eyebrow reveal">{{ home.hero.eyebrow }}</p>
-        <h1 class="hero-home__title reveal">{{ home.hero.title }}</h1>
+        <div class="hero-home__head">
+          <p class="eyebrow reveal">{{ home.hero.eyebrow }}</p>
+          <h1 class="hero-home__title reveal">{{ home.hero.title }}</h1>
+        </div>
         <span class="rule rule--gold reveal" aria-hidden="true"></span>
         <p class="hero-home__sub reveal">{{ home.hero.subtitle }}</p>
         <div class="hero-home__actions reveal">
@@ -23,6 +25,8 @@
     </a>
   </section>
 
+  {# PC(901px 이상)에서만 줄바꿈을 넣을 위치 — 모바일에서는 <br class="pc-br">가 숨겨져 원래 줄바꿈 그대로 #}
+  {% set pc_breaks = {'artworks': '바탕으로 ', 'bus': '한곳에. '} %}
   {% for f in home.features %}
   <section class="section feature feature--{{ f.id }} feature--{{ f.type }}" id="feature-{{ f.id }}">
     <div class="container feature__grid">
@@ -46,7 +50,7 @@
       <div class="feature__copy reveal">
         <h2 class="feature__title">{{ f.title }}</h2>
         <p class="feature__lead">{{ f.lead }}</p>
-        <p class="feature__body">{{ f.body }}</p>
+        <p class="feature__body">{% if f.id in pc_breaks and pc_breaks[f.id] in f.body %}{% set parts = f.body.split(pc_breaks[f.id], 1) %}{{ parts[0] }}{{ pc_breaks[f.id] }}<br class="pc-br">{{ parts[1] }}{% else %}{{ f.body }}{% endif %}</p>
         <a class="arrow-link" href="{{ f.link.href }}">{{ f.link.label }} <span aria-hidden="true">→</span></a>
       </div>
       {% endif %}

@@ -307,7 +307,30 @@ button { font: inherit; }
   display: block;
   filter: drop-shadow(0 20px 30px rgba(20, 61, 34, .10));
 }
-.hero-home .eyebrow { letter-spacing: -.02em; }
+/* 소제목(eyebrow)의 좌우 끝을 바로 아래 제목('해볼락') 가로폭에 맞춘다.
+   래퍼는 제목 폭만큼만 차지하고(inline-block), 소제목은 그 폭을 100% 채워
+   text-align-last: justify로 양끝을 정렬한다. 글자는 변형하지 않는다. */
+.hero-home__head {
+  --hero-eyebrow-size: clamp(13px, 2.143vw, 25px);
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding-top: calc(var(--hero-eyebrow-size) * 1.35);
+}
+.hero-home .eyebrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font-size: var(--hero-eyebrow-size);
+  line-height: 1.35;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+  text-align: justify;
+  text-align-last: justify;
+  text-justify: inter-character;
+}
 .hero-home__title {
   margin-top: 14px;
   font-family: var(--font-display);
@@ -316,6 +339,7 @@ button { font: inherit; }
   line-height: 1.08;
   letter-spacing: -.02em;
   color: var(--forest-dark);
+  white-space: nowrap;
 }
 .hero-home__inner .rule { margin: 26px 0; }
 .hero-home__sub {
@@ -915,6 +939,45 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
   box-shadow: var(--shadow-md);
 }
 .contact-map iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
+
+/* --------------------------------------------------------------------------
+   PC 전용 줄바꿈 · 가독성 (모바일 ≤900px 줄바꿈은 그대로 유지)
+   -------------------------------------------------------------------------- */
+/* 기본(모바일): 숨김 — 화면 폭이 충분할 때만 강제 줄바꿈을 켠다. */
+.pc-br { display: none; }
+
+@media (min-width: 901px) {
+  .pc-br { display: inline; }
+
+  /* 홈 feature 본문(진안 버스): 1440px에서도 '한곳에.'까지 첫 줄에 오도록
+     본문 칸을 조금 넓히고 글자 크기를 폭에 맞춰 미세 조정 */
+  .feature--bus .feature__grid {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(24px, 3.4vw, 52px);
+  }
+  .feature--bus .feature__body {
+    max-width: none;
+    font-size: clamp(15px, 1.35vw, 17px);
+  }
+  .feature--bus .pc-br { display: none; }
+
+  /* 문의하기 연락처: PC에서는 주소가 한 줄에 들어가도록 왼쪽 칸을 조금 넓힘 */
+  .contact-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+
+  /* PC 본문: 마지막 한 단어만 떨어지는 고아줄 방지 + 짧은 문단 균형 줄바꿈.
+     balance를 지원하지 않는 브라우저는 앞의 pretty를 사용한다. */
+  .prose p,
+  .contact-body,
+  .hero-home__sub { text-wrap: pretty; }
+  .prose p,
+  .contact-body,
+  .hero-home__sub { text-wrap: balance; }
+}
+
+@media (min-width: 1000px) {
+  /* 진안 버스 본문은 이 폭부터 '한곳에.' 뒤에서 두 줄로 고정 */
+  .feature--bus .pc-br { display: inline; }
+}
 
 /* --------------------------------------------------------------------------
    푸터
