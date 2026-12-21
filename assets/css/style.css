@@ -906,17 +906,15 @@ button { font: inherit; }
 .expansion-item__contact a { font-weight: 500; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
 .expansion-item__contact { margin-top: 6px; font-size: 15px; line-height: 1.75; letter-spacing: -.02em; color: var(--muted); }
 
-/* 진안 버스 접속 주소 안내 (히어로·하단 CTA 공통) */
+/* 진안 버스 접속 주소 안내 (히어로·하단 CTA 공통) — 장식 없는 일반 텍스트 링크 */
 .bus-url {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px 9px 14px;
-  border-radius: 999px;
+  align-items: baseline;
+  gap: 6px;
   line-height: 1.4;
   white-space: nowrap;
 }
-.bus-url__label { font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; }
+.bus-url__label { font-size: 13px; font-weight: 500; letter-spacing: -.01em; }
 .bus-url__value {
   font-family: var(--font-display);
   font-weight: 700;
@@ -927,10 +925,8 @@ button { font: inherit; }
   text-underline-offset: 5px;
   text-decoration-thickness: 1.5px;
 }
-.bus-url--hero { border: 1px solid rgba(250, 247, 239, .32); background: rgba(250, 247, 239, .1); }
-.bus-url--hero .bus-url__label { color: rgba(246, 241, 228, .8); }
+.bus-url--hero .bus-url__label { color: rgba(246, 241, 228, .82); }
 .bus-url--hero .bus-url__value { color: #FBF8EF; text-decoration-color: rgba(212, 168, 83, .85); }
-.bus-url--note { border: 1px solid var(--line); background: var(--paper); }
 .bus-url--note .bus-url__label { color: var(--muted); }
 .bus-url--note .bus-url__value { color: var(--forest-dark); text-decoration-color: var(--gold); }
 

@@ -81,7 +81,9 @@
     <div class="container intro-grid">
       <div class="reveal">
         <p class="eyebrow">{{ local.expansion.eyebrow }}</p>
-        <h2 class="section-title">{{ local.expansion.title }}</h2>
+        {# PC(901px 이상)에서만 '함께 최신화하고,' 뒤에 줄바꿈 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
+        {% set expand_title = local.expansion.title.split(', ', 1) %}
+        <h2 class="section-title">{% if expand_title|length == 2 %}{{ expand_title[0] }},<br class="pc-br"> {{ expand_title[1] }}{% else %}{{ local.expansion.title }}{% endif %}</h2>
       </div>
       <ul class="expansion-list">
         {% for item in local.expansion["items"] %}
