@@ -99,6 +99,7 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
+.nowrap { white-space: nowrap; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 h1, h2, h3, h4, p, figure { margin: 0; }
 button { font: inherit; }
@@ -552,7 +553,7 @@ button { font: inherit; }
   font-size: clamp(17px, 2vw, 21px);
   color: var(--muted);
 }
-.page-hero__actions { margin-top: 30px; }
+.page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 30px; }
 .page-hero--forest {
   padding-bottom: clamp(64px, 8vw, 104px);
   border-bottom: 0;
@@ -901,7 +902,37 @@ button { font: inherit; }
   text-wrap: balance;
 }
 .expansion-item__desc { margin-top: 6px; font-size: 15.5px; line-height: 1.75; color: var(--muted); }
-.expansion-item__desc a { font-weight: 500; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.expansion-item__desc a,
+.expansion-item__contact a { font-weight: 500; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.expansion-item__contact { margin-top: 6px; font-size: 15px; line-height: 1.75; letter-spacing: -.02em; color: var(--muted); }
+
+/* 진안 버스 접속 주소 안내 (히어로·하단 CTA 공통) */
+.bus-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 14px;
+  border-radius: 999px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.bus-url__label { font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; }
+.bus-url__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16.5px;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+.bus-url--hero { border: 1px solid rgba(250, 247, 239, .32); background: rgba(250, 247, 239, .1); }
+.bus-url--hero .bus-url__label { color: rgba(246, 241, 228, .8); }
+.bus-url--hero .bus-url__value { color: #FBF8EF; text-decoration-color: rgba(212, 168, 83, .85); }
+.bus-url--note { border: 1px solid var(--line); background: var(--paper); }
+.bus-url--note .bus-url__label { color: var(--muted); }
+.bus-url--note .bus-url__value { color: var(--forest-dark); text-decoration-color: var(--gold); }
 
 .source-note {
   max-width: 70ch;
@@ -911,7 +942,7 @@ button { font: inherit; }
   line-height: 1.75;
   color: var(--muted);
 }
-.section--note__action { margin-top: 26px; }
+.section--note__action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
 
 /* --------------------------------------------------------------------------
    문의하기

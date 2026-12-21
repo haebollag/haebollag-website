@@ -303,11 +303,11 @@
           },
           {
             "id": "forestfest",
-            "title": "산림문화페스티벌 3D 퍼즐",
+            "title": "진안고원 포레스티벌 3D 퍼즐",
             "tag": "기관 맞춤 제작·납품",
-            "desc": "산림문화페스티벌의 체험 콘텐츠로 활용되는 3D 퍼즐. 행사 목적에 맞춘 입체 체험 제품 개발 사례입니다.",
+            "desc": "2026년 10월 10일~11일 열린 '진안고원 포레스티벌(Run & Heal 2026)' 체험 콘텐츠로 맞춤 제작한 3D 지형 퍼즐. 선각산·덕태산·시루봉과 산림치유원 일대를 입체 퍼즐로 담아냈습니다.",
             "image": "assets/img/item-forestfest.webp",
-            "alt": "산림문화페스티벌 3D 퍼즐"
+            "alt": "진안고원 포레스티벌 3D 지형 퍼즐과 어린이 체험 모습"
           },
           {
             "id": "eupmyeon",
@@ -324,15 +324,6 @@
             "desc": "진안고원길의 풍경과 길에 대한 기억을 담은 관광기념품. 여행 이후에도 진안을 떠올릴 수 있는 제품을 지향합니다.",
             "image": "assets/img/item-gowongil.webp",
             "alt": "진안고원길 굿즈"
-          },
-          {
-            "id": "thisismap",
-            "title": "THIS IS 진안고원!",
-            "tag": "지역 그림지도·교육 콘텐츠",
-            "desc": "진안 11개 읍·면의 자연·문화·관광자원을 일러스트로 담은 그림지도. 지역 이해형 체험 및 교육 자료로 활용할 수 있습니다.",
-            "image": "assets/img/item-thisismap.webp",
-            "alt": "THIS IS 진안고원! 그림지도",
-            "fit": "contain"
           }
         ]
       }
@@ -346,7 +337,8 @@
       "subtitle": "출발·도착만 고르면 완행·시외 통합 시간표와 대표 경유지까지. 진안군 649개 정류장, 한눈에.",
       "cta": {
         "label": "진안 버스 바로 열기",
-        "href": "https://bus.jin-an.kr/"
+        "href": "https://bus.jin-an.kr/",
+        "urlText": "bus.jin-an.kr"
       },
       "stats": [
         {

@@ -11,6 +11,10 @@
       <p class="page-hero__sub reveal">{{ local.hero.subtitle }}</p>
       <div class="page-hero__actions reveal">
         <a class="btn btn--cream" href="{{ local.hero.cta.href }}" target="_blank" rel="noopener">{{ local.hero.cta.label }} <span aria-hidden="true">→</span></a>
+        <p class="bus-url bus-url--hero">
+          <span class="bus-url__label">접속 주소</span>
+          <a class="bus-url__value" href="{{ local.hero.cta.href }}" target="_blank" rel="noopener">{{ local.hero.cta.urlText }}</a>
+        </p>
       </div>
       <ul class="local-stats reveal" aria-label="진안 버스 한눈에">
         {% for st in local.hero.stats %}
@@ -83,7 +87,10 @@
         {% for item in local.expansion["items"] %}
         <li class="expansion-item reveal">
           <h3 class="expansion-item__title">{{ item.title }}</h3>
-          <p class="expansion-item__desc">{{ item.desc }}{% if item.contact %} <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a>{% endif %}</p>
+          <p class="expansion-item__desc">{{ item.desc }}</p>
+          {% if item.contact %}
+          <p class="expansion-item__contact"><a href="mailto:{{ site.email }}">{{ site.email }}</a> <span class="nowrap">· <a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a></span></p>
+          {% endif %}
         </li>
         {% endfor %}
       </ul>
@@ -95,6 +102,10 @@
       <p class="source-note reveal">{{ local.note }}</p>
       <div class="section--note__action reveal">
         <a class="btn btn--primary" href="{{ local.hero.cta.href }}" target="_blank" rel="noopener">{{ local.hero.cta.label }} <span aria-hidden="true">→</span></a>
+        <p class="bus-url bus-url--note">
+          <span class="bus-url__label">접속 주소</span>
+          <a class="bus-url__value" href="{{ local.hero.cta.href }}" target="_blank" rel="noopener">{{ local.hero.cta.urlText }}</a>
+        </p>
       </div>
     </div>
   </section>
