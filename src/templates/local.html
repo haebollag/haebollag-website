@@ -85,11 +85,15 @@
         {% set expand_title = local.expansion.title.split(', ', 1) %}
         <h2 class="section-title">{% if expand_title|length == 2 %}{{ expand_title[0] }},<br class="pc-br"> {{ expand_title[1] }}{% else %}{{ local.expansion.title }}{% endif %}</h2>
       </div>
+      {# PC(901px 이상)에서만 카드 본문을 나눌 위치 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
+      {# 항목 순번(0부터): 2 = '로컬 웹앱 아이디어 제안' 카드, '알려주세요. ' 뒤에서 줄바꿈 #}
+      {% set expansion_pc_breaks = {2: '알려주세요. '} %}
       <ul class="expansion-list">
         {% for item in local.expansion["items"] %}
+        {% set desc_br = expansion_pc_breaks.get(loop.index0) %}
         <li class="expansion-item reveal">
           <h3 class="expansion-item__title">{{ item.title }}</h3>
-          <p class="expansion-item__desc">{{ item.desc }}</p>
+          <p class="expansion-item__desc">{% if desc_br and desc_br in item.desc %}{% set parts = item.desc.split(desc_br, 1) %}{{ parts[0] }}{{ desc_br }}<br class="pc-br">{{ parts[1] }}{% else %}{{ item.desc }}{% endif %}</p>
           {% if item.contact %}
           <p class="expansion-item__contact"><a href="mailto:{{ site.email }}">{{ site.email }}</a> <span class="nowrap">· <a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a></span></p>
           {% endif %}
