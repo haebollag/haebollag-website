@@ -115,7 +115,7 @@ module.exports = async function (context, req) {
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
-      'Set-Cookie': 'haebollag_oauth_state=; Path=/api/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=0',
+      'Set-Cookie': 'haebollag_oauth_state=; Path=/api/callback; HttpOnly; Secure; Max-Age=0',
     },
     body: page(message),
   };

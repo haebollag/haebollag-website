@@ -47,7 +47,9 @@ module.exports = async function (context, req) {
     status: 302,
     headers: {
       Location: `https://github.com/login/oauth/authorize?${params.toString()}`,
-      'Set-Cookie': `haebollag_oauth_state=${state}; Path=/api/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+      // Azure Static Web Apps는 SameSite 속성이 붙은 Set-Cookie를 떨어뜨릴 수 있어 생략합니다.
+      // (브라우저 기본값 Lax → GitHub에서 돌아오는 최상위 GET 리다이렉트에는 그대로 전송됩니다.)
+      'Set-Cookie': `haebollag_oauth_state=${state}; Path=/api/callback; HttpOnly; Secure; Max-Age=600`,
       'Cache-Control': 'no-store',
     },
   };
