@@ -33,7 +33,7 @@ haebollag-website/
 │   ├── config.yml        Decap CMS 설정 (data/content.json 스키마와 1:1 · GitHub backend + /api/auth)
 │   └── README.md         관리자 화면 · OAuth · 편집 방법
 ├── api/                  Azure Static Web Apps 관리형 Functions (Node 20 · v3 function.json)
-│   ├── auth/             GET /api/auth — GitHub OAuth 시작 (state 쿠키)
+│   ├── auth/             GET /api/auth — GitHub OAuth 시작 (서명 state)
 │   ├── callback/         GET /api/callback — 토큰 교환 → Decap CMS postMessage 핸드셰이크
 │   ├── host.json · package.json
 ├── staticwebapp.config.json  platform.apiRuntime node:20 · /api/* 익명 · /admin/* 캐시 금지
