@@ -9,6 +9,12 @@
   <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <!-- Azure SWA는 /admin 요청을 /admin/index.html로 해석해 staticwebapp.config.json의 /admin 라우트를 적용하지 않으므로 주소를 /admin/으로 맞춘다 -->
+  <script>
+    if (location.pathname === '/admin') {
+      history.replaceState(null, '', '/admin/' + location.search + location.hash);
+    }
+  </script>
 </head>
 <body>
   <!-- Decap CMS — data/content.json 편집 → GitHub 커밋 → Actions(build.py) → 자동 배포 -->
