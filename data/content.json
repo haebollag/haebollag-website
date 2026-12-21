@@ -14,7 +14,7 @@
     "mapLink": "https://www.google.com/maps/search/?api=1&query=35.791677,127.426868",
     "copyright": "© 2026 HAEBOLLAG. All rights reserved.",
     "ogImage": "assets/img/og-cover.png",
-    "jinanBusUrl": "https://jolly-plant-05e926610.8.azurestaticapps.net/"
+    "jinanBusUrl": "https://bus.jin-an.kr/"
   },
   "nav": [
     {
@@ -334,7 +334,7 @@
       "subtitle": "출발·도착만 고르면 완행·시외 통합 시간표와 대표 경유지까지. 진안군 649개 정류장, 한눈에.",
       "cta": {
         "label": "진안 버스 바로 열기",
-        "href": "https://jolly-plant-05e926610.8.azurestaticapps.net/"
+        "href": "https://bus.jin-an.kr/"
       },
       "stats": [
         {

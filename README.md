@@ -100,7 +100,7 @@ python3 tools/verify.py
   - 아트웍스 12종: `downloads/jinartworks/`의 원본 제품 사진(기존 Google Sites에 올라간 사진과 동일, 웹용 webp로 축소)
   - 로컬 4종(2026-12-21 다시 촬영 · 390×844@2x = 780×1688): `bus-shot-1.webp`(출발·도착 우선 한지 홈) · `bus-shot-2.webp`(약국 장소검색 → 가장 가까운 정류장·도보 거리) · `bus-shot-3.webp`(진안터미널→동향면사무소 경유지 배지·통합 시간표) · `bus-shot-4.webp`(큰 글씨 모드). 홈 4컷 `home-jinanbus.webp`도 같은 4장으로 재구성.
 - 주소: 브리프에 적힌 대로 **전북특별자치도 진안군 진안읍 진무로 1085, 2층 201호**로 푸터·문의하기에 통일했습니다. (기존 라이브 표기는 `전북특별자치도 진안군 진무로 1085, 201호`)
-- 진안 버스 링크: `https://jolly-plant-05e926610.8.azurestaticapps.net/`
+- 진안 버스 링크: `https://bus.jin-an.kr/`
 
 ## 남은 일 · 확인이 필요한 점
 
