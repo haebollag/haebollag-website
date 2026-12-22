@@ -33,6 +33,11 @@
       "href": "artworks.html"
     },
     {
+      "id": "design",
+      "label": "디자인·제작",
+      "href": "design.html"
+    },
+    {
       "id": "local",
       "label": "로컬 프로젝트",
       "href": "local.html"
@@ -58,6 +63,11 @@
       "path": "/artworks.html",
       "title": "J:IN ArtWorks | HAEBOLLAG",
       "description": "지역을 콘텐츠로, 가능성을 현실로. 해볼락의 콘텐츠 기획·디자인·제작 전문 브랜드 J:IN ArtWorks의 보드게임·3D 제품·그림지도·굿즈 포트폴리오."
+    },
+    "design": {
+      "path": "/design.html",
+      "title": "디자인·제작 | J:IN ArtWorks | HAEBOLLAG",
+      "description": "아이디어를 디자인하고, 디자인을 현실로. 소량 패키지부터 홍보물, 맞춤형 굿즈, 프린팅 의류까지 — 해볼락 J:IN ArtWorks의 디자인·제작 포트폴리오와 제작 안내."
     },
     "local": {
       "path": "/local.html",
@@ -323,6 +333,250 @@
         ]
       }
     ]
+  },
+  "design": {
+    "hero": {
+      "eyebrow": "DESIGN & PRODUCTION · J:IN ArtWorks",
+      "title": "아이디어를 디자인하고,\n디자인을 현실로.",
+      "subtitle": "해볼락의 디자인·제작 브랜드 J:IN ArtWorks는 다양한 아이디어를 실물 콘텐츠로 구현합니다. 소량 패키지부터 홍보물, 맞춤형 굿즈, 프린팅 의류까지 목적과 필요에 맞는 디자인을 제안하고 제작합니다."
+    },
+    "services": {
+      "badge": "제작 가능 영역",
+      "title": "디자인·제작 영역",
+      "subtitle": "소규모 브랜드부터 기관·행사까지, 필요한 만큼 맞춤으로 진행합니다.",
+      "items": [
+        {
+          "title": "브랜드·캐릭터 디자인",
+          "desc": "기관·협동조합·브랜드의 이야기를 담은 로고(CI/BI)와 마스코트 캐릭터를 기획·제작하고, 활용 가이드까지 함께 정리합니다.",
+          "tags": "로고 · 심볼마크 · 캐릭터 · 브랜드 가이드",
+          "image": "assets/img/design/01-pitoni.webp",
+          "alt": "고원의숲 마스코트 피토니"
+        },
+        {
+          "title": "홍보물 · 책자 제작",
+          "desc": "전달하고 싶은 메시지를 효과적인 시각 콘텐츠로 구현합니다. 리플렛, 활동집, 포스터, 현수막 등 목적에 맞게 디자인·제작합니다.",
+          "tags": "리플렛 · 활동집 · 책자 · 포스터 · 현수막",
+          "image": "assets/img/design/04-wollang.webp",
+          "alt": "2026 청년협의체 활동집 콜라주"
+        },
+        {
+          "title": "패키지 · 주문 제작 굿즈",
+          "desc": "제품과 지역의 이야기를 담은 소량 패키지·기념품을 제안합니다. 기획부터 디자인, 제작·납품까지 맞춤형으로 진행합니다.",
+          "tags": "제품 패키지 · 라벨 · 키링 · 기념품 · 3D 굿즈",
+          "image": "assets/img/design/09-keyring-magnet.webp",
+          "alt": "진안모둠 키링 마그넷"
+        },
+        {
+          "title": "프린팅 의류",
+          "desc": "단체와 브랜드의 개성을 담은 의류를 제작합니다. 행사, 동아리, 기업, 브랜드 등 다양한 목적에 맞는 프린팅 디자인을 제공합니다.",
+          "tags": "단체 티셔츠 · 브랜드 의류 · 행사 의류",
+          "image": "assets/img/design/08-hoodie.webp",
+          "alt": "해볼락 마이산 후드티"
+        }
+      ]
+    },
+    "portfolio": {
+      "badge": "포트폴리오",
+      "title": "우리가 만들어 온 결과물",
+      "subtitle": "다양한 고객과 함께 기획하고 디자인한 제작 사례를 소개합니다.",
+      "filters": [
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "brand",
+          "label": "브랜드·캐릭터"
+        },
+        {
+          "id": "promo",
+          "label": "홍보물"
+        },
+        {
+          "id": "book",
+          "label": "책자·편집"
+        },
+        {
+          "id": "goods",
+          "label": "굿즈"
+        },
+        {
+          "id": "apparel",
+          "label": "프린팅 의류"
+        }
+      ],
+      "items": [
+        {
+          "catId": "brand",
+          "cat": "브랜드·캐릭터",
+          "title": "고원의숲 마스코트 ‘피토니’ 디자인",
+          "desc": "고원의숲 생태교육협동조합의 대표 캐릭터 디자인. 숲과 자연의 친근한 이미지를 담아 리플렛·홍보물 전반에 활용하고 있습니다.",
+          "scope": "캐릭터 기획 · 일러스트 · 응용 디자인",
+          "image": "assets/img/design/01-pitoni.webp",
+          "alt": "고원의숲 마스코트 피토니 디자인"
+        },
+        {
+          "catId": "promo",
+          "cat": "홍보물",
+          "title": "고원의숲 생태교육협동조합 리플렛",
+          "desc": "생태·교육·체험 프로그램을 한눈에 볼 수 있는 접지 리플렛 제작. 마스코트 피토니와 수채화 일러스트를 결합해 구성했습니다.",
+          "scope": "기획 · 편집 디자인 · 인쇄물 제작",
+          "image": "assets/img/design/02-gowonsup-leaflet.webp",
+          "alt": "고원의숲 생태교육협동조합 리플렛"
+        },
+        {
+          "catId": "brand",
+          "cat": "브랜드·캐릭터",
+          "title": "같이 사회적협동조합 로고 제작",
+          "desc": "‘다르지만, 같이’의 가치를 담은 나비·사람·하트 심볼 로고와 컬러 시스템, 로고 활용 가이드를 함께 제작했습니다.",
+          "scope": "CI/BI 기획 · 로고 디자인 · 가이드 정리",
+          "image": "assets/img/design/03-gachi-logo.webp",
+          "alt": "같이 사회적협동조합 로고"
+        },
+        {
+          "catId": "book",
+          "cat": "책자·편집",
+          "title": "진안군 청년센터 월랑 2026 청년협의체 활동집",
+          "desc": "‘진안에서 뭐해? 2026’ 2026 진안군 청년협의체 활동기록집 표지 및 내지 편집 디자인. 청년들의 1년 이야기를 책으로 엮었습니다.",
+          "scope": "표지 · 내지 편집 디자인 · 제작",
+          "image": "assets/img/design/04-wollang.webp",
+          "alt": "2026 청년협의체 활동집 표지와 내지"
+        },
+        {
+          "catId": "promo",
+          "cat": "홍보물",
+          "title": "김에스더 개인전 ‘달빛’ 전시회 홍보물",
+          "desc": "한지등 전시회 Moonlight — 김에스더 개인전 ‘달빛’(전북예술회관 차오름2실) 포스터, 리플렛, 엽서, 배너, 현수막 패키지 제작.",
+          "scope": "포스터 · 리플렛 · 엽서 · 배너 · 현수막",
+          "image": "assets/img/design/05-esther.webp",
+          "alt": "김에스더 개인전 달빛 전시회 홍보물"
+        },
+        {
+          "catId": "goods",
+          "cat": "굿즈",
+          "title": "3D 굿즈 · 인삼 립밤 케이스",
+          "desc": "진안 인삼과 홍삼 열매를 모티브로 3D 모델링·제작한 맞춤형 립밤 케이스 굿즈 시리즈.",
+          "scope": "3D 모델링 · 시제품 · 굿즈 제작",
+          "image": "assets/img/design/06-ginseng-lipbalm.webp",
+          "alt": "3D 굿즈 인삼 립밤 케이스"
+        },
+        {
+          "catId": "goods",
+          "cat": "굿즈",
+          "title": "진안군 일러스트 엽서",
+          "desc": "마이산, 용담호, 운일암반일암 등 진안의 사계절과 명소를 수채 일러스트로 담아낸 관광 엽서 세트.",
+          "scope": "일러스트 · 편집 디자인 · 인쇄 제작",
+          "image": "assets/img/design/07-jinan-postcard.webp",
+          "alt": "진안군 일러스트 엽서"
+        },
+        {
+          "catId": "apparel",
+          "cat": "프린팅 의류",
+          "title": "해볼락+마이산 후드티 (티셔츠)",
+          "desc": "‘HAEBOL ROCK IN. JINAN’ 타이포그래피와 마이산 실루엣을 결합한 3컬러(화이트·그레이·블랙) 프린팅 의류.",
+          "scope": "그래픽 디자인 · 의류 프린팅 제작",
+          "image": "assets/img/design/08-hoodie.webp",
+          "alt": "해볼락 마이산 후드티와 티셔츠 3컬러"
+        },
+        {
+          "catId": "goods",
+          "cat": "굿즈",
+          "title": "진안모둠 키링 · 마그넷",
+          "desc": "진안의 산과 물, 햇살을 스테인드글라스 감성 일러스트로 담아낸 메탈 키링·마그넷 굿즈.",
+          "scope": "일러스트 · 굿즈 디자인 · 제작",
+          "image": "assets/img/design/09-keyring-magnet.webp",
+          "alt": "진안모둠 키링과 마그넷"
+        },
+        {
+          "catId": "promo",
+          "cat": "홍보물",
+          "title": "마을점빵 같가장(場) 간판 디자인",
+          "desc": "지역 공동체 매장의 정체성이 한눈에 들어오도록 설계한 외부 돌출 간판 디자인·제작 사례.",
+          "scope": "간판 디자인 · 사인물 제작",
+          "image": "assets/img/design/10-sign.webp",
+          "alt": "마을점빵 같가장 간판"
+        },
+        {
+          "catId": "brand",
+          "cat": "브랜드·캐릭터",
+          "title": "해볼락 마스코트",
+          "desc": "해볼락의 발랄한 에너지를 담은 자체 캐릭터 디자인. 굿즈·스티커·홍보 콘텐츠 전반에 활용합니다.",
+          "scope": "캐릭터 기획 · 일러스트 제작",
+          "image": "assets/img/design/11-mascot.webp",
+          "alt": "해볼락 마스코트 캐릭터"
+        },
+        {
+          "catId": "promo",
+          "cat": "홍보물",
+          "title": "소리새김 ‘소리바람’ 리플렛",
+          "desc": "스마트 전자장구 ‘소리바람’의 Play · Smart · Upcycle 가치와 학교·가정 활용법을 담아낸 3단 접지 리플렛.",
+          "scope": "기획 · 편집 디자인 · 인쇄물 제작",
+          "image": "assets/img/design/12-sorisaegim-leaflet.webp",
+          "alt": "소리새김 소리바람 3단 접지 리플렛"
+        },
+        {
+          "catId": "promo",
+          "cat": "홍보물",
+          "title": "소리새김 ‘소리바람’ 상세페이지",
+          "desc": "크라우드 펀딩·온라인 판매용 세로형 상세페이지. 핵심 경험·학습 모드·개발 스토리·FAQ까지 설득력 있게 구성했습니다.",
+          "scope": "콘텐츠 기획 · 웹 상세페이지 디자인",
+          "image": "assets/img/design/13-sorisaegim-detail.webp",
+          "alt": "소리새김 소리바람 상세페이지"
+        }
+      ]
+    },
+    "method": {
+      "badge": "제작 방식",
+      "title": "필요한 만큼, 목적에 맞게.",
+      "items": [
+        {
+          "title": "소량 제작",
+          "desc": "대량 생산이 부담스러운 소규모 브랜드와 프로젝트를 위한 소량 맞춤 제작을 지원합니다."
+        },
+        {
+          "title": "맞춤형 디자인",
+          "desc": "정해진 틀의 상품이 아니라 고객의 목적과 브랜드 특성을 반영한 디자인을 제안합니다."
+        },
+        {
+          "title": "기획부터 제작까지",
+          "desc": "아이디어 구체화부터 시각 디자인, 실제 결과물 제작·납품까지 한 흐름으로 연결합니다."
+        }
+      ]
+    },
+    "process": {
+      "badge": "진행 과정",
+      "title": "제작 진행 과정",
+      "items": [
+        {
+          "num": "01",
+          "title": "제작 문의",
+          "desc": "제작 품목, 수량, 목적 등 기본 내용을 확인합니다."
+        },
+        {
+          "num": "02",
+          "title": "상담 및 견적",
+          "desc": "제작 방향과 비용, 희망 일정을 협의합니다."
+        },
+        {
+          "num": "03",
+          "title": "디자인 및 시안",
+          "desc": "디자인 작업 후 시안을 함께 검토합니다."
+        },
+        {
+          "num": "04",
+          "title": "제작 및 납품",
+          "desc": "최종 시안 확정 후 제작 및 납품을 진행합니다."
+        }
+      ]
+    },
+    "cta": {
+      "title": "만들고 싶은 것이 있나요?",
+      "body": "아직 구체적인 디자인이 없어도 괜찮습니다. 만들고 싶은 제품이나 아이디어를 이야기해 주세요. 해볼락이 함께 고민하고 제안합니다.",
+      "link": {
+        "label": "디자인·제작 문의하기",
+        "href": "contact.html"
+      }
+    }
   },
   "local": {
     "hero": {
