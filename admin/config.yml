@@ -7,9 +7,9 @@
 #   (/api/auth → GitHub OAuth App → /api/callback)가 중계합니다.
 #   (GitHub OAuth App: haebollag 조직 소유 · Callback URL https://www.haebollag.com/api/callback)
 # · 저장하면 GitHub에 content.json 커밋 → GitHub Actions가 build.py 실행 →
-#   HTML 5장(index/about/artworks/local/contact)을 다시 빌드해 자동 배포합니다.
+#   HTML 6장(index/about/artworks/design/local/contact)을 다시 빌드해 자동 배포합니다.
 # · 스키마는 build.py + src/templates/*.html 이 읽는 data/content.json 구조와 1:1입니다.
-#   - nav(메뉴 5개) · pages(페이지별 title/description/path)를 포함해야 저장 시 사라지지 않습니다.
+#   - nav(메뉴 6개) · pages(페이지별 title/description/path)를 포함해야 저장 시 사라지지 않습니다.
 #   - paragraphs 는 문자열 배열입니다. Decap list 위젯의 단수 field(single field)는
 #     값 배열(["문단1","문단2"])로 저장되므로 field: { name: text, ... } 를 씁니다.
 # ============================================================================
@@ -76,6 +76,14 @@ collections:
                   - { name: description, label: 페이지 설명, widget: text }
               - name: artworks
                 label: J:IN ArtWorks (artworks.html)
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: path, label: 경로, widget: string }
+                  - { name: title, label: 페이지 제목, widget: string }
+                  - { name: description, label: 페이지 설명, widget: text }
+              - name: design
+                label: 디자인·제작 (design.html)
                 widget: object
                 collapsed: true
                 fields:
@@ -269,6 +277,104 @@ collections:
                       - { name: image, label: 제품 사진, widget: image }
                       - { name: alt, label: 이미지 설명, widget: string, required: false }
                       - { name: fit, label: 표시 방식 (contain 선택), widget: string, required: false }
+          - name: design
+            label: 디자인·제작
+            widget: object
+            fields:
+              - name: hero
+                label: 히어로
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목 (줄바꿈은 \n), widget: text }
+                  - { name: subtitle, label: 소개 문구, widget: text }
+              - name: services
+                label: 제작 가능 영역 (4개 카드)
+                widget: object
+                fields:
+                  - { name: badge, label: 구분 배지, widget: string }
+                  - { name: title, label: 섹션 제목, widget: string }
+                  - { name: subtitle, label: 짧은 부제, widget: text, required: false }
+                  - name: items
+                    label: 영역 카드
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: title, label: 제목, widget: string }
+                      - { name: desc, label: 설명, widget: text }
+                      - { name: tags, label: 태그 문구, widget: string }
+                      - { name: image, label: 이미지, widget: image }
+                      - { name: alt, label: 이미지 설명, widget: string, required: false }
+              - name: portfolio
+                label: 포트폴리오 (필터 13건)
+                widget: object
+                fields:
+                  - { name: badge, label: 구분 배지, widget: string }
+                  - { name: title, label: 섹션 제목, widget: string }
+                  - { name: subtitle, label: 짧은 부제, widget: text, required: false }
+                  - name: filters
+                    label: 필터 버튼
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.label}} ({{fields.id}})"
+                    fields:
+                      - { name: id, label: 식별자 (all · brand · promo · book · goods · apparel), widget: string }
+                      - { name: label, label: 버튼 이름, widget: string }
+                  - name: items
+                    label: 제작 사례
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: catId, label: 분류 식별자 (filters의 id와 일치), widget: string }
+                      - { name: cat, label: 분류 이름 (카드에 표시), widget: string }
+                      - { name: title, label: 이름, widget: string }
+                      - { name: desc, label: 설명, widget: text }
+                      - { name: scope, label: 작업 범위, widget: string }
+                      - { name: image, label: 이미지, widget: image }
+                      - { name: alt, label: 이미지 설명, widget: string, required: false }
+              - name: method
+                label: 제작 방식 (3가지)
+                widget: object
+                fields:
+                  - { name: badge, label: 구분 배지, widget: string }
+                  - { name: title, label: 섹션 제목, widget: string }
+                  - name: items
+                    label: 항목
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: title, label: 제목, widget: string }
+                      - { name: desc, label: 설명, widget: text }
+              - name: process
+                label: 진행 과정 (4단계)
+                widget: object
+                fields:
+                  - { name: badge, label: 구분 배지, widget: string }
+                  - { name: title, label: 섹션 제목, widget: string }
+                  - name: items
+                    label: 단계
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.num}} {{fields.title}}"
+                    fields:
+                      - { name: num, label: 번호 (01~04), widget: string }
+                      - { name: title, label: 제목, widget: string }
+                      - { name: desc, label: 설명, widget: text }
+              - name: cta
+                label: 하단 문의 배너
+                widget: object
+                fields:
+                  - { name: title, label: 제목, widget: string }
+                  - { name: body, label: 설명, widget: text }
+                  - name: link
+                    label: 버튼
+                    widget: object
+                    fields:
+                      - { name: label, label: 버튼 문구, widget: string }
+                      - { name: href, label: 버튼 주소, widget: string }
           - name: local
             label: 로컬 프로젝트 (진안 버스)
             widget: object
