@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """해볼락(haebollag.com) 새 홈페이지 정적 빌드 스크립트.
 
-data/content.json + src/templates/*.html → 사이트 루트의 정적 HTML 5장
-  index.html, about.html, artworks.html, local.html, contact.html
+data/content.json + src/templates/*.html → 사이트 루트의 정적 HTML 6장
+  index.html, about.html, artworks.html, design.html, local.html, contact.html
 
 사용법 (저장소 루트에서):
     python3 build.py
@@ -28,6 +28,7 @@ PAGES = [
     ("home", "index.html", "index.html"),
     ("about", "about.html", "about.html"),
     ("artworks", "artworks.html", "artworks.html"),
+    ("design", "design.html", "design.html"),
     ("local", "local.html", "local.html"),
     ("contact", "contact.html", "contact.html"),
 ]
