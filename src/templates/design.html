@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block main %}
+<main id="main">
+  <section class="page-hero page-hero--design">
+    <div class="container">
+      <p class="eyebrow reveal">{{ design.hero.eyebrow }}</p>
+      <h1 class="page-hero__title page-hero__title--statement design-hero__title reveal">{% for line in design.hero.title.split('\n') %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1>
+      <p class="page-hero__sub design-hero__sub reveal">{{ design.hero.subtitle }}</p>
+      <div class="page-hero__actions reveal">
+        <a class="btn btn--primary" href="#portfolio">제작 사례 보기</a>
+        <a class="btn btn--ghost" href="#inquiry">제작 문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--design-services" id="services">
+    <div class="container">
+      <header class="portfolio__head reveal">
+        <span class="portfolio__ornament" aria-hidden="true"></span>
+        <div class="portfolio__heading">
+          <p class="portfolio__badge">{{ design.services.badge }}</p>
+          <h2 class="portfolio__title">{{ design.services.title }}</h2>
+          <p class="portfolio__subtitle">{{ design.services.subtitle }}</p>
+        </div>
+      </header>
+      <div class="service-grid">
+        {% for s in design.services["items"] %}
+        <article class="service-card reveal">
+          <figure class="service-card__media">
+            <img src="{{ s.image }}" alt="{{ s.alt }}" loading="lazy" decoding="async" width="1200" height="900">
+          </figure>
+          <div class="service-card__body">
+            <h3 class="service-card__title">{{ s.title }}</h3>
+            <p class="service-card__desc">{{ s.desc }}</p>
+            <p class="service-card__tags">{{ s.tags }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--design-portfolio" id="portfolio">
+    <div class="container">
+      <header class="portfolio__head reveal">
+        <span class="portfolio__ornament" aria-hidden="true"></span>
+        <div class="portfolio__heading">
+          <p class="portfolio__badge">{{ design.portfolio.badge }}</p>
+          <h2 class="portfolio__title">{{ design.portfolio.title }}</h2>
+          <p class="portfolio__subtitle">{{ design.portfolio.subtitle }}</p>
+        </div>
+      </header>
+
+      <div class="filter-bar reveal" role="group" aria-label="포트폴리오 분류 필터">
+        {% for f in design.portfolio.filters %}
+        <button class="filter-chip{% if loop.first %} is-active{% endif %}" type="button" data-filter="{{ f.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f.label }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="cards design-cards" id="portfolio-grid">
+        {% for w in design.portfolio["items"] %}
+        <article class="card" data-category="{{ w.catId }}">
+          <figure class="card__media">
+            <img src="{{ w.image }}" alt="{{ w.alt }}" loading="lazy" decoding="async" width="1200" height="900">
+          </figure>
+          <div class="card__body">
+            <span class="card__tag">{{ w.cat }}</span>
+            <h3 class="card__title">{{ w.title }}</h3>
+            <p class="card__desc">{{ w.desc }}</p>
+            <p class="card__scope"><strong>작업 범위</strong> · {{ w.scope }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="filter-empty" id="filter-empty" hidden>아직 등록된 사례가 없어요.</p>
+    </div>
+  </section>
+
+  <section class="section section--design-method" id="method">
+    <div class="container">
+      <header class="portfolio__head reveal">
+        <span class="portfolio__ornament" aria-hidden="true"></span>
+        <div class="portfolio__heading">
+          <p class="portfolio__badge">{{ design.method.badge }}</p>
+          <h2 class="portfolio__title">{{ design.method.title }}</h2>
+        </div>
+      </header>
+      <div class="method-grid">
+        {% for m in design.method["items"] %}
+        <div class="method-card reveal">
+          <h3 class="method-card__title">{{ m.title }}</h3>
+          <p class="method-card__desc">{{ m.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--design-process" id="process">
+    <div class="container">
+      <header class="portfolio__head reveal">
+        <span class="portfolio__ornament" aria-hidden="true"></span>
+        <div class="portfolio__heading">
+          <p class="portfolio__badge">{{ design.process.badge }}</p>
+          <h2 class="portfolio__title">{{ design.process.title }}</h2>
+        </div>
+      </header>
+      <ol class="step-grid">
+        {% for st in design.process["items"] %}
+        <li class="step-card reveal">
+          <span class="step-card__num" aria-hidden="true">{{ st.num }}</span>
+          <div>
+            <h3 class="step-card__title">{{ st.title }}</h3>
+            <p class="step-card__desc">{{ st.desc }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--forest band--cta band--compact" id="inquiry">
+    <div class="container band__inner reveal">
+      <span class="band__ornament" aria-hidden="true"></span>
+      <h2 class="band__title">{{ design.cta.title }}</h2>
+      <p class="band__body">{{ design.cta.body }}</p>
+      <a class="btn btn--cream" href="{{ design.cta.link.href }}">{{ design.cta.link.label }} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    'use strict';
+
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#portfolio-grid .card'));
+    var empty = document.getElementById('filter-empty');
+    if (!chips.length || !cards.length) return;
+
+    function applyFilter(filter) {
+      var shown = 0;
+      chips.forEach(function (chip) {
+        var active = chip.getAttribute('data-filter') === filter;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      cards.forEach(function (card) {
+        var visible = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        applyFilter(chip.getAttribute('data-filter'));
+      });
+    });
+  })();
+</script>
+{% endblock %}
