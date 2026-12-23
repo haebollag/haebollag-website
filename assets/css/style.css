@@ -1033,6 +1033,8 @@ button { font: inherit; }
   color: var(--forest-dark);
 }
 .pay-notice__body { margin-top: 6px; font-size: 15.5px; line-height: 1.75; color: #3E4A41; }
+.pay-notice__body:first-child { margin-top: 0; }
+.pay-notice__body strong { font-weight: 800; color: var(--forest-dark); }
 .pay-points { margin-top: clamp(22px, 2.6vw, 32px); }
 .pay-shots {
   display: grid;
@@ -1054,6 +1056,12 @@ button { font: inherit; }
 .pay-shot__caption { font-size: 13.5px; line-height: 1.5; color: var(--muted); text-align: center; }
 .pay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(24px, 3vw, 34px); }
 .pay-note { margin-top: clamp(22px, 2.6vw, 30px); }
+/* PC(901px 이상): 빠망아 도와줘! 기능 카드 3장 — '확인까지' 뒤 pc-br 줄(첫 줄)이 카드 안에서
+   한 줄에 들어오도록 안쪽 여백·글자를 살짝 조정하고, 자연 줄바꿈이 되는 문장은 균형 있게 나눈다 */
+@media (min-width: 901px) {
+  .pay-points .source-card { padding: 24px; }
+  .pay-points .source-card__desc { font-size: 14px; text-wrap: balance; }
+}
 
 /* 진안 버스 섹션 머리 (옛 히어로 문구를 섹션 안으로 이동) */
 .bus-head .eyebrow { margin-bottom: 10px; }

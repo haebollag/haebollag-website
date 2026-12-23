@@ -420,7 +420,7 @@ collections:
                         label: 본문 문단 (한 줄에 문단 하나)
                         widget: list
                         field: { name: text, label: 문단, widget: text }
-                  - { name: noticeTitle, label: 출처 고지 제목, widget: string }
+                  - { name: noticeTitle, label: 출처 고지 제목 (비우면 제목 미표시), widget: string, required: false }
                   - { name: notice, label: 출처 고지 본문, widget: text }
                   - name: points
                     label: 기능 요약 (3개)

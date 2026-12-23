@@ -175,21 +175,29 @@
           <h3 class="section-title">{% if pay_why_title|length == 2 %}{{ pay_why_title[0] }},<br class="pc-br"> {{ pay_why_title[1] }}{% else %}{{ local.pay.why.title }}{% endif %}</h3>
         </div>
         <div class="prose reveal">
-          {% for p in local.pay.why.paragraphs %}<p>{{ p }}</p>{% endfor %}
+          {# PC(901px 이상)에서만 '반면,' 뒤에 줄바꿈 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
+          {# 문단 순번(0부터): 0 = 첫 문단(문제), '반면,' 뒤에서 줄바꿈 #}
+          {% set pay_why_pc_breaks = {0: '반면,'} %}
+          {% for p in local.pay.why.paragraphs %}{% set p_br = pay_why_pc_breaks.get(loop.index0) %}<p>{% if p_br and p_br in p %}{% set parts = p.split(p_br, 1) %}{{ parts[0] }}{{ p_br }}<br class="pc-br">{{ parts[1] }}{% else %}{{ p }}{% endif %}</p>{% endfor %}
         </div>
       </div>
 
       <div class="pay-notice reveal">
-        <p class="pay-notice__title">{{ local.pay.noticeTitle }}</p>
-        <p class="pay-notice__body">{{ keep_token(local.pay.notice, local.pay.cta.urlText) }}</p>
+        {% if local.pay.noticeTitle %}<p class="pay-notice__title">{{ local.pay.noticeTitle }}</p>{% endif %}
+        {# 출처 문구 강조 — '픽앤고 님이 만드신 서비스' 부분을 <strong>으로 감싼다 #}
+        <p class="pay-notice__body">{% set notice_parts = local.pay.notice.split('픽앤고 님이 만드신 서비스') %}{% for part in notice_parts %}{{ keep_token(part, local.pay.cta.urlText) }}{% if not loop.last %}<strong>픽앤고 님이 만드신 서비스</strong>{% endif %}{% endfor %}</p>
       </div>
 
+      {# PC(901px 이상)에서만 카드 본문을 나눌 위치 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
+      {# 항목 순번(0부터): 1 = '면을 누르면' 뒤, 2 = '확인까지' 뒤에서 줄바꿈 #}
+      {% set pay_points_pc_breaks = {1: '면을 누르면', 2: '확인까지'} %}
       <div class="source-cards pay-points">
         {% for item in local.pay.points %}
+        {% set desc_br = pay_points_pc_breaks.get(loop.index0) %}
         <article class="source-card reveal">
           <span class="source-card__num" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
           <h3 class="source-card__title">{{ item.title }}</h3>
-          <p class="source-card__desc">{{ item.desc }}</p>
+          <p class="source-card__desc">{% if desc_br and desc_br in item.desc %}{% set parts = item.desc.split(desc_br, 1) %}{{ parts[0] }}{{ desc_br }}<br class="pc-br">{{ parts[1] }}{% else %}{{ item.desc }}{% endif %}</p>
         </article>
         {% endfor %}
       </div>
