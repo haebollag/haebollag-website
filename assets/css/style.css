@@ -741,7 +741,7 @@ button { font: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   로컬 프로젝트 · 진안 버스
+   로컬 웹앱 · 진안 버스 · 빠망아 도와줘!
    -------------------------------------------------------------------------- */
 .section--why { background: var(--hanji); }
 .section--features { background: var(--hanji-deep); }
@@ -939,6 +939,157 @@ button { font: inherit; }
   color: var(--muted);
 }
 .section--note__action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
+
+/* 로컬 웹앱 — 히어로 서비스 카드 2개 (모바일 1열 · PC 2열) */
+.service-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: clamp(28px, 3.6vw, 44px);
+}
+.service-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 28px);
+  border: 1px solid rgba(250, 247, 239, .28);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 18px 44px rgba(8, 30, 16, .22);
+}
+.service-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.service-card__badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #FAF7EF;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.service-card__badge--external { background: var(--gold-soft); color: #5C4620; }
+.service-card__url {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: .01em;
+  color: var(--forest);
+  white-space: nowrap;
+}
+.service-card__title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--forest-dark);
+}
+.service-card__desc { margin-top: 8px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+.service-card__note {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+.service-card__action { margin-top: auto; padding-top: 18px; }
+.service-card__action .btn { width: 100%; }
+
+/* 빠망아 도와줘! (외부 제작 · 픽앤고) 소개 섹션 */
+.section--pay { background: var(--hanji-deep); }
+.section-head__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.badge-external {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #5C4620;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.section-sub { margin-top: 10px; max-width: 60ch; font-size: clamp(15.5px, 1.5vw, 17px); line-height: 1.72; color: var(--muted); }
+.pay-notice {
+  padding: clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 28px);
+  border: 1px solid rgba(181, 139, 76, .42);
+  border-left: 4px solid var(--gold);
+  border-radius: 16px;
+  background: var(--gold-soft);
+}
+.pay-notice__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(17px, 1.8vw, 20px);
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  color: var(--forest-dark);
+}
+.pay-notice__body { margin-top: 6px; font-size: 15.5px; line-height: 1.75; color: #3E4A41; }
+.pay-points { margin-top: clamp(22px, 2.6vw, 32px); }
+.pay-shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 22px;
+  margin-top: clamp(26px, 3.4vw, 40px);
+}
+.pay-shot { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(100%, 260px); margin: 0; }
+.pay-shot__media {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 22px;
+  background: #F3EEE2;
+  box-shadow: 0 16px 34px rgba(20, 61, 34, .14);
+}
+.pay-shot__media img { width: 100%; height: auto; display: block; }
+.pay-shot__caption { font-size: 13.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+.pay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(24px, 3vw, 34px); }
+.pay-note { margin-top: clamp(22px, 2.6vw, 30px); }
+
+/* 진안 버스 섹션 머리 (옛 히어로 문구를 섹션 안으로 이동) */
+.bus-head .eyebrow { margin-bottom: 10px; }
+.bus-head__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(27px, 4.2vw, 46px);
+  line-height: 1.32;
+  letter-spacing: -.02em;
+  color: var(--forest-dark);
+}
+.bus-head__title span { display: block; }
+.bus-head__sub {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.6;
+  letter-spacing: -.02em;
+  color: var(--muted);
+}
+.bus-meta { display: grid; gap: 18px; margin-top: clamp(24px, 3vw, 36px); }
+.bus-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.local-stats--light .local-stat { border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow-sm); }
+.local-stats--light .local-stat strong { color: var(--forest-dark); }
+.local-stats--light .local-stat span { color: var(--muted); }
+.why-grid { margin-top: clamp(36px, 4.6vw, 60px); }
+
+@media (min-width: 681px) {
+  .pay-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+}
+
+@media (min-width: 901px) {
+  .service-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .bus-meta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; }
+  .bus-meta .local-stats { margin-top: 0; }
+}
 
 /* --------------------------------------------------------------------------
    문의하기
