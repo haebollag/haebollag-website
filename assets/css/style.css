@@ -1466,8 +1466,31 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
   .primary-nav a::after { display: none; }
   .primary-nav a.is-active { color: var(--forest); }
 
-  .hero-home__inner { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .hero-home__visual { justify-self: center; width: min(78vw, 380px); }
+  /* 모바일(≤880px): 3D 도형을 '해볼락' 제목 오른쪽 첫 줄에 나란히 배치.
+     copy 래퍼를 display:contents로 풀어 head·rule·sub·actions를
+     hero-home__inner 그리드의 직접 항목으로 올린다. PC(≥881px)는 기존 그대로. */
+  .hero-home__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "head visual"
+      "rule rule"
+      "sub sub"
+      "actions actions";
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: center;
+  }
+  .hero-home__copy { display: contents; }
+  .hero-home__head { grid-area: head; justify-self: start; }
+  .hero-home__inner .rule { grid-area: rule; }
+  .hero-home__sub { grid-area: sub; }
+  .hero-home__actions { grid-area: actions; }
+  .hero-home__visual {
+    grid-area: visual;
+    justify-self: end;
+    align-self: center;
+    width: min(100%, clamp(220px, 40vw, 340px));
+  }
   .local-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .phone-cards { grid-template-columns: minmax(0, 1fr); }
   .phone-card { grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr); }
@@ -1493,7 +1516,6 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
   .portfolio--commissioned .cards { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .feature-cards { grid-template-columns: minmax(0, 1fr); }
   .brand__mark { width: 34px; height: 34px; }
-  .hero-home__visual { width: min(76vw, 320px); }
   .phone-card { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 14px 14px 20px; }
   .phone-card__media { width: min(62vw, 230px); margin-inline: auto; }
   .phone-card .feature-card__title { margin-top: 4px; }
