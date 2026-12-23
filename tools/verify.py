@@ -257,7 +257,7 @@ def main() -> int:
         page = ctx.new_page()
         flow = []
         page.goto(f"{base}/index.html", wait_until="load")
-        for label, expect in [("해볼락 소개", "about.html"), ("J:IN ArtWorks", "artworks.html"), ("로컬 프로젝트", "local.html"), ("문의하기", "contact.html"), ("홈", "index.html")]:
+        for label, expect in [("해볼락 소개", "about.html"), ("J:IN ArtWorks", "artworks.html"), ("로컬 앱", "local.html"), ("문의하기", "contact.html"), ("홈", "index.html")]:
             page.click(f"#primary-nav a:has-text('{label}')")
             page.wait_for_load_state("load")
             flow.append({"click": label, "url": page.url.split("/")[-1], "ok": page.url.endswith(expect), "h1": page.locator("h1").first.text_content().strip()})

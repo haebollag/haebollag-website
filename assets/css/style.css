@@ -756,7 +756,7 @@ button { font: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   로컬 웹앱 · 진안 버스 · 빠망아 도와줘!
+   로컬 앱 · 진안 버스 · 빠망아 도와줘!
    -------------------------------------------------------------------------- */
 .section--why { background: var(--hanji); }
 .section--features { background: var(--hanji-deep); }
@@ -955,7 +955,7 @@ button { font: inherit; }
 }
 .section--note__action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
 
-/* 로컬 웹앱 — 히어로 서비스 카드 2개 (모바일 1열 · PC 2열) */
+/* 로컬 앱 — 히어로 서비스 카드 2개 (모바일 1열 · PC 2열) */
 .service-cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

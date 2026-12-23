@@ -91,7 +91,7 @@ collections:
                   - { name: title, label: 페이지 제목, widget: string }
                   - { name: description, label: 페이지 설명, widget: text }
               - name: local
-                label: 로컬 웹앱 · 진안 버스 · 빠망아 도와줘! (local.html)
+                label: 로컬 앱 · 진안 버스 · 빠망아 도와줘! (local.html)
                 widget: object
                 collapsed: true
                 fields:
@@ -376,7 +376,7 @@ collections:
                       - { name: label, label: 버튼 문구, widget: string }
                       - { name: href, label: 버튼 주소, widget: string }
           - name: local
-            label: 로컬 웹앱 (진안 버스 · 빠망아 도와줘!)
+            label: 로컬 앱 (진안 버스 · 빠망아 도와줘!)
             widget: object
             fields:
               - name: hero

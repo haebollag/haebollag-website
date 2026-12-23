@@ -17,7 +17,7 @@ haebollag-website/
 ├── index.html            홈
 ├── about.html            해볼락 소개
 ├── artworks.html         J:IN ArtWorks (보드게임 7종 + 3D·그림지도·굿즈 5종)
-├── local.html            로컬 웹앱 · 진안 버스 · 빠망아 도와줘!
+├── local.html            로컬 앱 · 진안 버스 · 빠망아 도와줘!
 ├── contact.html          문의하기 (연락처 + 지도)
 ├── build.py              data/content.json + src/templates → HTML 빌드 (Jinja2)
 ├── data/
@@ -80,8 +80,8 @@ python3 tools/verify.py
 - 2026-12-21 (라이브 https://witty-wave-048b82e10.4.azurestaticapps.net/) — 5개 페이지 + `/admin/` 데스크톱(1440×900)·모바일(390×844) 모두 HTTP 200 · broken image 0 · overflow 0 · console error 0 · failed request 0 · Paperlogy 5굵기 로드 확인. 결과 `preview/live-2026-12-21/verify-results.json`, 스크린샷 `preview/live-2026-12-21/`
 - 2026-12-21: `local.html` 3번째 기능 카드·홈 진안 버스 4컷을 현재 라이브 앱(3D 클레이 히어로 · 시간대 인사 · `큰 글씨` · `🗺️ 지도 보기` · `자주 찾는 정류장`) 기준으로 최신화.
 - 2026-12-21: `J:IN ArtWorks` 포트폴리오를 **의뢰 제작 보드게임**(한 배를 탔다·나비의 숲) / **자체 제작·판매 보드게임**(포포팡·뾱뾱이 탐험대·진안, 어디까지 가봤니?·마이산이 아니야!·J's 여행 크리에이터스) / **3D 제품 · 그림지도 · 굿즈** 3개 섹션으로 재편성. 섹션별 구분 배지·부제(`badge`·`subtitle`, `/admin/` 스키마에 선택 필드로 추가) 반영 후 `tools/verify.py`: 5개 페이지+관리자 모두 **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0** (`PROBLEMS 0`).
-- 2026-12-23: `로컬 웹앱` 개편 — 히어로 서비스 카드 2개(진안 버스 · 빠망아 도와줘!), 빠망아 도와줘!(외부 제작 · 픽앤고) 섹션, 진안 버스 최신 라이브 캡처(`bus-shot-{1..4}`·`home-jinanbus`) 교체, `/admin/` 스키마·`content.json` 갱신 후 로컬 검증 6개 페이지 × 모바일(390×844)·PC(1280×800) **broken 0 / overflow 0 / console 0 / failedReq 0**.
-- 2026-12-23 (로컬 웹앱 v2): 본문 섹션 순서를 **진안 버스 먼저 → 빠망아 도와줘! 나중**으로 재배치(`#pay` 섹션을 페이지 마지막으로, `section--pay` 상단 구분선 추가), `빠망아 도와줘!`에 `왜 필요한가요?`(문제 → 솔루션) `intro-grid`와 `/admin/` `local.pay.why` 스키마 추가, 출처 문구를 원 서비스(ppamang.netlify.app) 기준으로 보완(카카오 지도 참고 문구), `부귀면 90곳을 비롯해` 표현 제거. 로컬 검증 6개 페이지 × 모바일·PC **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0**.
+- 2026-12-23: `로컬 앱` 개편 — 히어로 서비스 카드 2개(진안 버스 · 빠망아 도와줘!), 빠망아 도와줘!(외부 제작 · 픽앤고) 섹션, 진안 버스 최신 라이브 캡처(`bus-shot-{1..4}`·`home-jinanbus`) 교체, `/admin/` 스키마·`content.json` 갱신 후 로컬 검증 6개 페이지 × 모바일(390×844)·PC(1280×800) **broken 0 / overflow 0 / console 0 / failedReq 0**.
+- 2026-12-23 (로컬 앱 v2): 본문 섹션 순서를 **진안 버스 먼저 → 빠망아 도와줘! 나중**으로 재배치(`#pay` 섹션을 페이지 마지막으로, `section--pay` 상단 구분선 추가), `빠망아 도와줘!`에 `왜 필요한가요?`(문제 → 솔루션) `intro-grid`와 `/admin/` `local.pay.why` 스키마 추가, 출처 문구를 원 서비스(ppamang.netlify.app) 기준으로 보완(카카오 지도 참고 문구), `부귀면 90곳을 비롯해` 표현 제거. 로컬 검증 6개 페이지 × 모바일·PC **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0**.
 - 2026-12-21 (이전 개편): 주사위 로고(`assets/img/logo-cube.webp`)+파비콘, 홈 히어로 3D 오브제(`hero-visual.webp`)+`로컬 프로젝트` 버튼, `local.html` 전면 재구성(390×844@2x 새 스크린샷 4컷 `bus-shot-{1..4}.webp`·`home-jinanbus.webp`), `/admin/` Decap CMS+OAuth+자동 빌드 후 로컬 `tools/verify.py`: 5개 페이지+Decap 관리자 모두 **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0**.
 
 ## 디자인 메모
@@ -91,7 +91,7 @@ python3 tools/verify.py
 - **한글 줄바꿈**: `html, body { word-break: keep-all; overflow-wrap: break-word; }` 전역 적용, 제목류에는 `text-wrap: balance`로 줄 길이 균형
 - **간격**: 섹션 간격 `clamp(64px, 8.5vw, 116px)`로 넉넉하게, 카드 이미지↔제목은 14px로 쫀쫀하게 통일
 - **로고/파비콘**: 정식 주사위 로고(2026-12-21 `해볼락 로고3` jpg)를 흰 배경 투명화해 `assets/img/logo-cube.webp`(512²)로 헤더·푸터에, 같은 로고로 `assets/favicon.png`·`assets/img/favicon-32.png`·`favicon-192.png`·`apple-touch-icon.png`를 생성. 푸터의 어두운 배경에서는 한지색 둥근 타일 위에 표시.
-- **홈 히어로**: 우측 임시 SVG 장식을 빼고 미니멀 3D 오브제(`downloads/haebollag-hero-4.png` → 배경 투명화 `assets/img/hero-visual.webp` 1000×720)를 데스크톱 2단/모바일 세로 배치로 넣었고, 버튼은 `해볼락 소개`·`J:IN ArtWorks`·`로컬 웹앱` 3개.
+- **홈 히어로**: 우측 임시 SVG 장식을 빼고 미니멀 3D 오브제(`downloads/haebollag-hero-4.png` → 배경 투명화 `assets/img/hero-visual.webp` 1000×720)를 데스크톱 2단/모바일 세로 배치로 넣었고, 버튼은 `해볼락 소개`·`J:IN ArtWorks`·`디자인·제작`·`로컬 앱` 4개.
 - **OG/파비콘**: 모든 페이지에 `og:title` · `og:description` · `og:image`(1200×630 `assets/img/og-cover.png`) · `twitter:card` · canonical, 파비콘 PNG, 애플 터치 아이콘
 
 ## 원본 콘텐츠 출처
@@ -107,7 +107,7 @@ python3 tools/verify.py
 
 ## 남은 일 · 확인이 필요한 점
 
-1. **로컬 웹앱 페이지 — 2026-12-23 개편**: `로컬 프로젝트`를 `로컬 웹앱`으로 바꾸고(URL `local.html` 유지), 히어로에 서비스 바로가기 카드 2개(진안 버스 · 빠망아 도와줘!)와 **빠망아 도와줘!(외부 제작 · 픽앤고)** 소개 섹션(`pay-shot-1.webp`·`pay-shot-2.webp`)을 추가했습니다. 진안 버스는 2026-12-23 라이브 화면(큰 3D 클레이 히어로 홈·약국 검색·1줄 압축 결과·큰 글씨)으로 `bus-shot-{1..4}.webp`·`home-jinanbus.webp`를 교체했습니다.
+1. **로컬 앱 페이지 — 2026-12-23 개편**: `로컬 프로젝트`를 `로컬 앱`으로 바꾸고(URL `local.html` 유지), 히어로에 서비스 바로가기 카드 2개(진안 버스 · 빠망아 도와줘!)와 **빠망아 도와줘!(외부 제작 · 픽앤고)** 소개 섹션(`pay-shot-1.webp`·`pay-shot-2.webp`)을 추가했습니다. 진안 버스는 2026-12-23 라이브 화면(큰 3D 클레이 히어로 홈·약국 검색·1줄 압축 결과·큰 글씨)으로 `bus-shot-{1..4}.webp`·`home-jinanbus.webp`를 교체했습니다.
 2. **산림문화페스티벌 3D 퍼즐 사진**: 기존 사이트와 동일하게 대체 이미지(카달로그 3D 프린트 사진)가 들어 있습니다. 사용자가 직접 교체하기로 한 항목입니다.
 3. **도메인 연결 완료**: `www.haebollag.com`을 Azure SWA 사용자 지정 도메인으로 연결(Squarespace CNAME 교체)했고, `haebollag.com`은 기존 Squarespace 포워딩(301 → www)을 유지합니다.
 4. **/admin/ Decap CMS — 완료**: Decap CMS 진입점(`admin/index.html`), 스키마(`nav`·`pages`·`local.stats`·`local.sources` 포함), GitHub OAuth App(`haebollag` 조직 · callback `/api/callback`), Azure SWA 환경변수(`GITHUB_CLIENT_ID`·`GITHUB_CLIENT_SECRET`), Actions `build.py` 자동 빌드 단계까지 연결했습니다. 자세한 절차는 `admin/README.md`.

@@ -43,7 +43,7 @@ Azure Portal → Static Web App `haebollag-website` → **설정 > 환경 변수
 
 1. `https://www.haebollag.com/admin/` 에서 GitHub 로그인 (저장소 쓰기 권한이 있는 `haebollag` 조직원 계정)
 2. **홈페이지 콘텐츠** → **홈페이지 전체 콘텐츠 (data/content.json)** 열기
-3. 섹션(상단 메뉴 · 페이지별 제목/설명 · 기본 정보 · 홈 · 해볼락 소개 · J:IN ArtWorks · 디자인·제작 · 로컬 웹앱 · 문의하기)을 고쳐 **Publish(게시)** → GitHub `main`에 `content: 'main' 수정` 커밋
+3. 섹션(상단 메뉴 · 페이지별 제목/설명 · 기본 정보 · 홈 · 해볼락 소개 · J:IN ArtWorks · 디자인·제작 · 로컬 앱 · 문의하기)을 고쳐 **Publish(게시)** → GitHub `main`에 `content: 'main' 수정` 커밋
 4. Actions가 자동으로 `python3 build.py` 실행 → 약 1~2분 뒤 사이트 반영
 
 > `paragraphs`(본문 문단)는 Decap list 위젯의 단수 `field`를 써서 `["문단1", "문단2"]` 같은 **문자열 배열**로 저장됩니다(템플릿과 호환). 이미지는 `assets/img/`에 업로드되고 `assets/img/...` 경로로 저장됩니다.

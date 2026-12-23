@@ -117,7 +117,7 @@
         <h2 class="section-title">{% if expand_title|length == 2 %}{{ expand_title[0] }},<br class="pc-br"> {{ expand_title[1] }}{% else %}{{ local.expansion.title }}{% endif %}</h2>
       </div>
       {# PC(901px 이상)에서만 카드 본문을 나눌 위치 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
-      {# 항목 순번(0부터): 2 = '로컬 웹앱 아이디어 제안' 카드, '알려주세요. ' 뒤에서 줄바꿈 #}
+      {# 항목 순번(0부터): 2 = '로컬 앱 아이디어 제안' 카드, '알려주세요. ' 뒤에서 줄바꿈 #}
       {% set expansion_pc_breaks = {2: '알려주세요. '} %}
       <ul class="expansion-list">
         {% for item in local.expansion["items"] %}
