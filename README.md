@@ -81,6 +81,7 @@ python3 tools/verify.py
 - 2026-12-21: `local.html` 3번째 기능 카드·홈 진안 버스 4컷을 현재 라이브 앱(3D 클레이 히어로 · 시간대 인사 · `큰 글씨` · `🗺️ 지도 보기` · `자주 찾는 정류장`) 기준으로 최신화.
 - 2026-12-21: `J:IN ArtWorks` 포트폴리오를 **의뢰 제작 보드게임**(한 배를 탔다·나비의 숲) / **자체 제작·판매 보드게임**(포포팡·뾱뾱이 탐험대·진안, 어디까지 가봤니?·마이산이 아니야!·J's 여행 크리에이터스) / **3D 제품 · 그림지도 · 굿즈** 3개 섹션으로 재편성. 섹션별 구분 배지·부제(`badge`·`subtitle`, `/admin/` 스키마에 선택 필드로 추가) 반영 후 `tools/verify.py`: 5개 페이지+관리자 모두 **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0** (`PROBLEMS 0`).
 - 2026-12-23: `로컬 웹앱` 개편 — 히어로 서비스 카드 2개(진안 버스 · 빠망아 도와줘!), 빠망아 도와줘!(외부 제작 · 픽앤고) 섹션, 진안 버스 최신 라이브 캡처(`bus-shot-{1..4}`·`home-jinanbus`) 교체, `/admin/` 스키마·`content.json` 갱신 후 로컬 검증 6개 페이지 × 모바일(390×844)·PC(1280×800) **broken 0 / overflow 0 / console 0 / failedReq 0**.
+- 2026-12-23 (로컬 웹앱 v2): 본문 섹션 순서를 **진안 버스 먼저 → 빠망아 도와줘! 나중**으로 재배치(`#pay` 섹션을 페이지 마지막으로, `section--pay` 상단 구분선 추가), `빠망아 도와줘!`에 `왜 필요한가요?`(문제 → 솔루션) `intro-grid`와 `/admin/` `local.pay.why` 스키마 추가, 출처 문구를 원 서비스(ppamang.netlify.app) 기준으로 보완(카카오 지도 참고 문구), `부귀면 90곳을 비롯해` 표현 제거. 로컬 검증 6개 페이지 × 모바일·PC **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0**.
 - 2026-12-21 (이전 개편): 주사위 로고(`assets/img/logo-cube.webp`)+파비콘, 홈 히어로 3D 오브제(`hero-visual.webp`)+`로컬 프로젝트` 버튼, `local.html` 전면 재구성(390×844@2x 새 스크린샷 4컷 `bus-shot-{1..4}.webp`·`home-jinanbus.webp`), `/admin/` Decap CMS+OAuth+자동 빌드 후 로컬 `tools/verify.py`: 5개 페이지+Decap 관리자 모두 **broken 0 / orphan 0 / overflow 0 / console 0 / failedReq 0**.
 
 ## 디자인 메모

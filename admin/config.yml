@@ -410,6 +410,16 @@ collections:
                   - { name: badge, label: 배지 (외부 제작 · 픽앤고), widget: string }
                   - { name: title, label: 섹션 제목, widget: string }
                   - { name: subtitle, label: 짧은 부제, widget: text }
+                  - name: why
+                    label: 왜 필요한가요? (문제 → 솔루션)
+                    widget: object
+                    fields:
+                      - { name: eyebrow, label: 상단 문구, widget: string }
+                      - { name: title, label: 제목, widget: string }
+                      - name: paragraphs
+                        label: 본문 문단 (한 줄에 문단 하나)
+                        widget: list
+                        field: { name: text, label: 문단, widget: text }
                   - { name: noticeTitle, label: 출처 고지 제목, widget: string }
                   - { name: notice, label: 출처 고지 본문, widget: text }
                   - name: points

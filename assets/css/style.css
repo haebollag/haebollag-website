@@ -1000,8 +1000,8 @@ button { font: inherit; }
 .service-card__action { margin-top: auto; padding-top: 18px; }
 .service-card__action .btn { width: 100%; }
 
-/* 빠망아 도와줘! (외부 제작 · 픽앤고) 소개 섹션 */
-.section--pay { background: var(--hanji-deep); }
+/* 빠망아 도와줘! (외부 제작 · 픽앤고) 소개 섹션 — 진안 버스 다음(페이지 마지막) 섹션 */
+.section--pay { background: var(--hanji-deep); border-top: 1px solid var(--line); }
 .section-head__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .badge-external {
   display: inline-block;
@@ -1017,6 +1017,7 @@ button { font: inherit; }
 }
 .section-sub { margin-top: 10px; max-width: 60ch; font-size: clamp(15.5px, 1.5vw, 17px); line-height: 1.72; color: var(--muted); }
 .pay-notice {
+  margin-top: clamp(28px, 3.4vw, 44px);
   padding: clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 28px);
   border: 1px solid rgba(181, 139, 76, .42);
   border-left: 4px solid var(--gold);

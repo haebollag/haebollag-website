@@ -32,54 +32,6 @@
     </div>
   </section>
 
-  {# ── 빠망아 도와줘! (외부 제작 · 픽앤고) ───────────────────────────────── #}
-  <section class="section section--pay" id="pay">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="eyebrow">{{ local.pay.eyebrow }}</p>
-        <div class="section-head__row">
-          <h2 class="section-title section-title--brand">{{ local.pay.title }}</h2>
-          <span class="badge-external">{{ local.pay.badge }}</span>
-        </div>
-        <p class="section-sub">{{ local.pay.subtitle }}</p>
-      </header>
-
-      <div class="pay-notice reveal">
-        <p class="pay-notice__title">{{ local.pay.noticeTitle }}</p>
-        <p class="pay-notice__body">{{ keep_token(local.pay.notice, local.pay.cta.urlText) }}</p>
-      </div>
-
-      <div class="source-cards pay-points">
-        {% for item in local.pay.points %}
-        <article class="source-card reveal">
-          <span class="source-card__num" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
-          <h3 class="source-card__title">{{ item.title }}</h3>
-          <p class="source-card__desc">{{ item.desc }}</p>
-        </article>
-        {% endfor %}
-      </div>
-
-      <div class="pay-shots">
-        {% for shot in local.pay.shots %}
-        <figure class="pay-shot reveal">
-          <div class="pay-shot__media">
-            <img src="{{ shot.image }}" alt="{{ shot.alt }}" loading="lazy" decoding="async" width="780" height="1688">
-          </div>
-          <figcaption class="pay-shot__caption">{{ shot.caption }}</figcaption>
-        </figure>
-        {% endfor %}
-      </div>
-
-      <div class="pay-actions reveal">
-        <a class="btn btn--primary" href="{{ local.pay.cta.href }}" target="_blank" rel="noopener">{{ local.pay.cta.label }} <span aria-hidden="true">→</span></a>
-        <p class="bus-url bus-url--note">
-          <span class="bus-url__label">접속 주소</span>
-          <a class="bus-url__value" href="{{ local.pay.cta.href }}" target="_blank" rel="noopener">{{ local.pay.cta.urlText }}</a>
-        </p>
-      </div>
-      <p class="source-note pay-note reveal">{{ local.pay.note }}</p>
-    </div>
-  </section>
 
   {# ── 진안 버스 (해볼락 제작) ──────────────────────────────────────────── #}
   <section class="section section--why" id="bus">
@@ -201,5 +153,68 @@
       </div>
     </div>
   </section>
+
+  {# ── 빠망아 도와줘! (외부 제작 · 픽앤고) — 진안 버스 소개 다음에 ─────────── #}
+  <section class="section section--pay" id="pay">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">{{ local.pay.eyebrow }}</p>
+        <div class="section-head__row">
+          <h2 class="section-title section-title--brand">{{ local.pay.title }}</h2>
+          <span class="badge-external">{{ local.pay.badge }}</span>
+        </div>
+        <p class="section-sub">{{ local.pay.subtitle }}</p>
+      </header>
+
+      {# 왜 필요한가요? — 문제 → 솔루션 (진안 버스 섹션과 같은 intro-grid 결) #}
+      <div class="intro-grid pay-why">
+        <div class="reveal">
+          <p class="eyebrow">{{ local.pay.why.eyebrow }}</p>
+          {# PC(901px 이상)에서만 쉼표 뒤에 줄바꿈 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
+          {% set pay_why_title = local.pay.why.title.split(', ', 1) %}
+          <h3 class="section-title">{% if pay_why_title|length == 2 %}{{ pay_why_title[0] }},<br class="pc-br"> {{ pay_why_title[1] }}{% else %}{{ local.pay.why.title }}{% endif %}</h3>
+        </div>
+        <div class="prose reveal">
+          {% for p in local.pay.why.paragraphs %}<p>{{ p }}</p>{% endfor %}
+        </div>
+      </div>
+
+      <div class="pay-notice reveal">
+        <p class="pay-notice__title">{{ local.pay.noticeTitle }}</p>
+        <p class="pay-notice__body">{{ keep_token(local.pay.notice, local.pay.cta.urlText) }}</p>
+      </div>
+
+      <div class="source-cards pay-points">
+        {% for item in local.pay.points %}
+        <article class="source-card reveal">
+          <span class="source-card__num" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
+          <h3 class="source-card__title">{{ item.title }}</h3>
+          <p class="source-card__desc">{{ item.desc }}</p>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="pay-shots">
+        {% for shot in local.pay.shots %}
+        <figure class="pay-shot reveal">
+          <div class="pay-shot__media">
+            <img src="{{ shot.image }}" alt="{{ shot.alt }}" loading="lazy" decoding="async" width="780" height="1688">
+          </div>
+          <figcaption class="pay-shot__caption">{{ shot.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+
+      <div class="pay-actions reveal">
+        <a class="btn btn--primary" href="{{ local.pay.cta.href }}" target="_blank" rel="noopener">{{ local.pay.cta.label }} <span aria-hidden="true">→</span></a>
+        <p class="bus-url bus-url--note">
+          <span class="bus-url__label">접속 주소</span>
+          <a class="bus-url__value" href="{{ local.pay.cta.href }}" target="_blank" rel="noopener">{{ local.pay.cta.urlText }}</a>
+        </p>
+      </div>
+      <p class="source-note pay-note reveal">{{ local.pay.note }}</p>
+    </div>
+  </section>
+
 </main>
 {% endblock %}
