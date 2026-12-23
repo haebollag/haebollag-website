@@ -352,7 +352,22 @@ button { font: inherit; }
   line-height: 1.62;
   color: var(--ink);
 }
-.hero-home__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+/* 홈 첫 화면 버튼 4개: 모바일은 2×2 격자, 881px 이상은 PC에서 한 줄 */
+.hero-home__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 40px;
+}
+.hero-home__actions .btn {
+  min-width: 0;
+  padding-inline: 14px;
+  white-space: nowrap;
+}
+@media (min-width: 1060px) {
+  .hero-home__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-home__actions .btn { padding: 12px 18px; font-size: 15px; }
+}
 .hero-home__scroll {
   position: absolute;
   left: 50%;
@@ -1495,6 +1510,7 @@ a.contact-item__value:hover { text-decoration: underline; text-underline-offset:
 @media (max-width: 380px) {
   .brand__name { font-size: 16.5px; letter-spacing: .06em; }
   .btn { padding: 12px 20px; font-size: 15px; }
+  .hero-home__actions .btn { padding-inline: 10px; font-size: 14.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
