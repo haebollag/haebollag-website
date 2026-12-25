@@ -41,7 +41,7 @@ VIEWPORTS = {"desktop": {"width": 1440, "height": 900}, "mobile": {"width": 390,
 ORPHAN_JS = r"""
 () => {
   const blocks = document.querySelectorAll(
-    'p, h1, h2, h3, h4, .eyebrow, .card__tag, .arrow-link, .btn, .contact-item__value, .feature-card__title, .timeline__title, .expansion-item__title, .portfolio__title, .portfolio__badge, .portfolio__subtitle, .section-title, .band__statement, .band__title, .contact-statement, .source-card__title'
+    'p, h1, h2, h3, h4, .eyebrow, .card__tag, .arrow-link, .btn, .contact-item__value, .feature-card__title, .timeline__title, .expansion-item__title, .portfolio__title, .portfolio__badge, .portfolio__subtitle, .section-title, .band__statement, .band__title, .contact-statement, .source-card__title, .portal-card__title, .app-tile__name, .solve-card__name, .solve-step__text, .trust-card__title, .report-box__title'
   );
   const out = [];
   for (const el of blocks) {
@@ -266,6 +266,120 @@ def main() -> int:
             if not f["ok"]:
                 report["problems"].append(f"nav flow failed: {f}")
         ctx.close()
+
+        # ── 로컬 앱 대개편 (2026-12-26) 전용 검증: 모바일 390×844 · PC 1280×800 ──
+        local = {"viewports": {}, "checks": [], "pass": 0, "fail": 0}
+
+        def lc(name, ok, detail=""):
+            local["checks"].append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
+            if ok:
+                local["pass"] += 1
+            else:
+                local["fail"] += 1
+                report["problems"].append(f"local_revamp: {name} — {str(detail)[:300]}")
+
+        LOCAL_VPS = {"mobile390": {"width": 390, "height": 844}, "desktop1280": {"width": 1280, "height": 800}}
+        LOCAL_JS = r"""
+        () => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          appTiles: document.querySelectorAll('.app-tile').length,
+          solveCards: document.querySelectorAll('.solve-card').length,
+          trustCards: document.querySelectorAll('.trust-card').length,
+          appGridCols: getComputedStyle(document.querySelector('.app-grid')).gridTemplateColumns.split(' ').length,
+          flowDir: getComputedStyle(document.querySelector('.solve-flow')).gridTemplateColumns.split(' ').length,
+          icons: Array.from(document.querySelectorAll('.portal-card__icon img, .app-tile__icon img, .solve-card__icon img')).map(i => [i.getAttribute('src'), i.complete, i.naturalWidth]),
+          links: Array.from(document.querySelectorAll('a[href]')).map(a => ({href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel') || '', text: a.textContent.trim()})),
+          text: document.body.innerText,
+          html: document.documentElement.outerHTML
+        })
+        """
+        LOCAL_REQUIRED = [
+            "로컬 앱", "흩어져 있던 진안의", "생활 정보를 한곳에",
+            "직접 만든 도구도, 허락을 받아 함께 소개하는 도구도 — 진안 생활에 필요한 것들을 하나씩 담아 갑니다.",
+            "진안 포털", "jin-an.kr", "진안 포털 (jin-an.kr) 열기",
+            "진안 버스", "진안 달력", "진안 구인·지원", "진안 현안 따라가기", "빠망아 도와줘!",
+            "해볼락 제작", "외부 제작 · 픽앤고",
+            "문제", "해결",
+            "군내·시외 시간표가 흩어져 있어 언제 오는지 알기 어려움",
+            "649개 정류장·185개 노선 시간표를 한곳에 통합",
+            "실시간 도착정보는 진안군청 송출 연계를 기다리고 있습니다.",
+            "행사·교육·주민참여 일정이 기관마다 흩어져 있어 놓치기 쉬움",
+            "6개 기관 일정을 매일 자동 수집하고, 관심 분야만 중복 선택해 보는 월 달력",
+            "구인·지원 공고가 곳마다 흩어져 있어 일일이 찾아보기 번거롭고 마감을 놓치기 쉬움",
+            "한눈에 모아 보고 D-day 마감순·상시 모집을 구분해 확인",
+            "큰 지역 현안이 시간이 지나면 잊혀지고 진행 상황 따라가기가 어려움",
+            "시간순 타임라인으로 흐름을 기록하고 팩트·출처 링크·찬반 및 행정 입장을 함께 병기",
+            "앱 상단에 진안신문 바로가기 링크를 두었습니다.",
+            "면 주민이 빠망카드(기본소득)를 어디서 쓸 수 있는지 알기 막막함",
+            "면 단위 가맹점 466곳을 한눈에 찾는 지도",
+            "픽앤고 님이 만드신 서비스를, 허락을 받아 연결·소개합니다.",
+            "출처 정직 공개", "자동 수집 + 오류 감시", "누락·오류 제보 환영",
+            "진안 포털 열기 (jin-an.kr)", "haebollag@gmail.com", "063-433-2882",
+        ]
+        LOCAL_FORBIDDEN = ["진안읍 사용 불가", "부귀면 90곳", "진안 현안 추적"]
+        LOCAL_HREFS = ["https://jin-an.kr/", "https://bus.jin-an.kr/", "https://calendar.jin-an.kr/", "https://apply.jin-an.kr/", "https://issue.jin-an.kr/", "https://pay.jin-an.kr/"]
+        for vp_name, vp in LOCAL_VPS.items():
+            ctx = browser.new_context(viewport=vp, device_scale_factor=1, locale="ko-KR")
+            page = ctx.new_page()
+            console_errors, failed = [], []
+            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: console_errors.append("pageerror: " + str(e)))
+            page.on("requestfailed", lambda r: failed.append(r.url))
+            resp = page.goto(f"{base}/local.html", wait_until="load", timeout=45000)
+            try:
+                page.evaluate("() => document.fonts && document.fonts.ready")
+            except Exception:
+                pass
+            page.wait_for_timeout(600)
+            scroll_through(page)
+            D = page.evaluate(LOCAL_JS)
+            orphans = page.evaluate(ORPHAN_JS)
+            local["viewports"][vp_name] = {
+                "status": resp.status if resp else None,
+                "scrollWidth": D["scrollWidth"], "innerWidth": D["innerWidth"],
+                "appTiles": D["appTiles"], "solveCards": D["solveCards"], "trustCards": D["trustCards"],
+                "appGridCols": D["appGridCols"], "flowDir": D["flowDir"],
+                "console_errors": console_errors, "failed_requests": failed, "orphans": orphans,
+            }
+            lc(f"{vp_name} HTTP 200", resp is not None and resp.status == 200, resp.status if resp else None)
+            lc(f"{vp_name} 가로 넘침 0px", D["scrollWidth"] <= D["innerWidth"] + 1, f"{D['scrollWidth']} vs {D['innerWidth']}")
+            lc(f"{vp_name} 콘솔 오류 0건", not console_errors, console_errors)
+            lc(f"{vp_name} 실패 요청 0건", not failed, failed)
+            lc(f"{vp_name} 고아 줄 0건", not orphans, orphans)
+            icons_bad = [i for i in D["icons"] if not i[1] or i[2] == 0]
+            lc(f"{vp_name} 클레이 아이콘 11개 정상 로드", len(D["icons"]) == 11 and not icons_bad, f"{len(D['icons'])}개, 불량 {icons_bad}")
+            lc(f"{vp_name} 앱 바로가기 카드 5개", D["appTiles"] == 5, D["appTiles"])
+            lc(f"{vp_name} 문제 → 해결 카드 5개", D["solveCards"] == 5, D["solveCards"])
+            lc(f"{vp_name} 신뢰 원칙 카드 3개", D["trustCards"] == 3, D["trustCards"])
+            expect_cols = 2 if vp_name == "mobile390" else 5
+            lc(f"{vp_name} 앱 그리드 {expect_cols}열", D["appGridCols"] == expect_cols, D["appGridCols"])
+            expect_flow = 1 if vp_name == "mobile390" else 3
+            lc(f"{vp_name} 문제 → 해결 도식 방향 {'세로' if expect_flow == 1 else '가로'}", D["flowDir"] == expect_flow, D["flowDir"])
+            ext = [l for l in D["links"] if l["href"].startswith("http")]
+            bad_links = [l for l in ext if l["target"] != "_blank" or "noopener" not in l["rel"].split()]
+            lc(f"{vp_name} 외부 링크 {len(ext)}개 모두 target=_blank + rel=noopener", len(ext) >= 13 and not bad_links, bad_links[:3])
+            for href in LOCAL_HREFS:
+                n = sum(1 for l in D["links"] if l["href"] == href)
+                expect_min = 3 if href == "https://jin-an.kr/" else 2
+                lc(f"{vp_name} 링크 {href} {expect_min}개 이상", n >= expect_min, f"{n}개")
+            for bad_txt in LOCAL_FORBIDDEN:
+                lc(f"{vp_name} 금지 문구 없음: {bad_txt}", bad_txt not in D["text"] and bad_txt not in D["html"], "발견!")
+            missing = [t for t in LOCAL_REQUIRED if t not in D["text"]]
+            lc(f"{vp_name} 확정 문구 {len(LOCAL_REQUIRED)}종 모두 표시", not missing, missing[:4])
+            # 스크린샷 (요소 단위 · 스티키 헤더 가리지 않게 헤더 숨김 처리)
+            page.evaluate("() => { const h = document.getElementById('site-header'); if (h) h.style.visibility = 'hidden'; }")
+            page.locator("#solve").screenshot(path=str(PREVIEW / f"{vp_name}-local-solve.png"))
+            page.locator("#trust").screenshot(path=str(PREVIEW / f"{vp_name}-local-trust.png"))
+            page.evaluate("() => { const h = document.getElementById('site-header'); if (h) h.style.visibility = ''; }")
+            ctx.close()
+
+        report["local_revamp"] = local
+        print(f"LOCAL REVAMP: {local['pass']} PASS / {local['fail']} FAIL")
+        for c in local["checks"]:
+            if not c["ok"]:
+                print("  FAIL", c["name"], "|", c["detail"])
+
         browser.close()
 
     srv.shutdown()
@@ -284,6 +398,9 @@ def main() -> int:
     print("PROBLEMS:", len(report["problems"]))
     for pr in report["problems"]:
         print("  -", pr[:500])
+    lr = report.get("local_revamp")
+    if lr:
+        print(f"LOCAL REVAMP: {lr['pass']} PASS / {lr['fail']} FAIL")
     return 0
 
 

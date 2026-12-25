@@ -91,7 +91,7 @@ collections:
                   - { name: title, label: 페이지 제목, widget: string }
                   - { name: description, label: 페이지 설명, widget: text }
               - name: local
-                label: 로컬 앱 · 진안 버스 · 빠망아 도와줘! (local.html)
+                label: 로컬 앱 (local.html)
                 widget: object
                 collapsed: true
                 fields:
@@ -376,157 +376,99 @@ collections:
                       - { name: label, label: 버튼 문구, widget: string }
                       - { name: href, label: 버튼 주소, widget: string }
           - name: local
-            label: 로컬 앱 (진안 버스 · 빠망아 도와줘!)
+            label: 로컬 앱 (진안 포털 + 5개 앱 + 문제 → 해결)
             widget: object
             fields:
               - name: hero
-                label: 히어로 — 제목 · 서비스 카드 2개
+                label: 히어로 — 진안 포털 대표 카드 · 앱 5개 바로가기
                 widget: object
                 fields:
                   - { name: eyebrow, label: 상단 문구, widget: string }
                   - { name: title, label: 제목 1줄, widget: string }
                   - { name: title2, label: 제목 2줄, widget: string }
                   - { name: subtitle, label: 소개 문구, widget: text }
-                  - name: cards
-                    label: 서비스 바로가기 카드 (진안 버스 · 빠망아 도와줘!)
-                    widget: list
+                  - name: portal
+                    label: 대표 포털 카드 (진안 포털 · jin-an.kr)
+                    widget: object
                     collapsed: true
-                    summary: "{{fields.badge}} · {{fields.title}}"
                     fields:
-                      - { name: id, label: 식별자 (bus · pay), widget: string }
-                      - { name: badge, label: 배지 (해볼락 제작 · 외부 제작 · 픽앤고), widget: string }
-                      - { name: external, label: 외부 제작 여부 (true면 배지 색 구분), widget: boolean, required: false }
-                      - { name: title, label: 서비스 이름, widget: string }
-                      - { name: desc, label: 짧은 설명, widget: text }
-                      - { name: url, label: 표시 주소, widget: string }
+                      - { name: badge, label: 배지, widget: string }
+                      - { name: name, label: 이름, widget: string }
+                      - { name: host, label: 표시 주소, widget: string }
+                      - { name: icon, label: 클레이 아이콘, widget: image }
+                      - { name: alt, label: 아이콘 설명, widget: string }
+                      - { name: desc, label: 설명, widget: text }
                       - { name: href, label: 링크 주소, widget: string }
                       - { name: cta, label: 버튼 문구, widget: string }
-                      - { name: note, label: 출처 안내 (빠망아 도와줘! 필수), widget: text, required: false }
-              - name: pay
-                label: 빠망아 도와줘! (외부 제작 · 픽앤고)
+                  - { name: appsLabel, label: 앱 그리드 설명 (스크린리더용), widget: string }
+                  - name: apps
+                    label: 앱 5개 바로가기 (진안 버스·달력·구인·지원·현안 따라가기·빠망아 도와줘!)
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.name}} · {{fields.host}}"
+                    fields:
+                      - { name: id, label: 식별자 (bus · calendar · apply · issue · pay), widget: string }
+                      - { name: name, label: 앱 이름, widget: string }
+                      - { name: host, label: 표시 주소, widget: string }
+                      - { name: href, label: 링크 주소, widget: string }
+                      - { name: icon, label: 클레이 아이콘, widget: image }
+                      - { name: alt, label: 아이콘 설명, widget: string }
+                      - { name: badge, label: 배지 (해볼락 제작 · 외부 제작 · 픽앤고), widget: string }
+                      - { name: external, label: 외부 제작 여부 (true면 배지 색 구분), widget: boolean, required: false }
+              - name: solve
+                label: 문제 → 해결 도식 (5개 앱)
                 widget: object
                 fields:
                   - { name: eyebrow, label: 상단 문구, widget: string }
-                  - { name: badge, label: 배지 (외부 제작 · 픽앤고), widget: string }
-                  - { name: title, label: 섹션 제목, widget: string }
-                  - { name: subtitle, label: 짧은 부제, widget: text }
-                  - name: why
-                    label: 왜 필요한가요? (문제 → 솔루션)
+                  - { name: title, label: 제목, widget: string }
+                  - { name: subtitle, label: 소개 문구, widget: text }
+                  - name: apps
+                    label: 앱별 문제 → 해결
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.name}} · {{fields.host}}"
+                    fields:
+                      - { name: id, label: 식별자 (bus · calendar · apply · issue · pay), widget: string }
+                      - { name: name, label: 앱 이름, widget: string }
+                      - { name: host, label: 표시 주소, widget: string }
+                      - { name: href, label: 링크 주소, widget: string }
+                      - { name: icon, label: 클레이 아이콘, widget: image }
+                      - { name: badge, label: 배지, widget: string }
+                      - { name: external, label: 외부 제작 여부, widget: boolean, required: false }
+                      - { name: problem, label: 문제, widget: text }
+                      - { name: solution, label: 해결, widget: text }
+                      - { name: note, label: 덧붙임 (없으면 비움), widget: text, required: false }
+                      - { name: noteStrong, label: 덧붙임 강조 (픽앤고 출처 문구), widget: boolean, required: false }
+              - name: trust
+                label: 출처·신뢰 원칙 3카드 + 제보·아이디어 안내
+                widget: object
+                fields:
+                  - { name: eyebrow, label: 상단 문구, widget: string }
+                  - { name: title, label: 제목, widget: string }
+                  - { name: subtitle, label: 소개 문구, widget: text }
+                  - name: items
+                    label: 신뢰 원칙 3카드
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: title, label: 제목, widget: string }
+                      - { name: desc, label: 설명, widget: text }
+                  - name: report
+                    label: 제보·아이디어 안내
                     widget: object
                     fields:
                       - { name: eyebrow, label: 상단 문구, widget: string }
                       - { name: title, label: 제목, widget: string }
-                      - name: paragraphs
-                        label: 본문 문단 (한 줄에 문단 하나)
-                        widget: list
-                        field: { name: text, label: 문단, widget: text }
-                  - { name: noticeTitle, label: 출처 고지 제목 (비우면 제목 미표시), widget: string, required: false }
-                  - { name: notice, label: 출처 고지 본문, widget: text }
-                  - name: points
-                    label: 기능 요약 (3개)
-                    widget: list
-                    collapsed: true
-                    summary: "{{fields.title}}"
-                    fields:
-                      - { name: title, label: 제목, widget: string }
                       - { name: desc, label: 설명, widget: text }
-                  - name: shots
-                    label: 스크린샷 (2컷)
-                    widget: list
-                    collapsed: true
-                    summary: "{{fields.caption}}"
-                    fields:
-                      - { name: image, label: 이미지, widget: image }
-                      - { name: alt, label: 이미지 설명, widget: string, required: false }
-                      - { name: caption, label: 캡션, widget: string, required: false }
                   - name: cta
-                    label: 버튼
+                    label: 하단 버튼 (진안 포털 열기)
                     widget: object
                     fields:
                       - { name: label, label: 버튼 문구, widget: string }
                       - { name: href, label: 버튼 주소, widget: string }
                       - { name: urlText, label: 표시 주소, widget: string }
-                  - { name: note, label: 데이터 출처 안내, widget: text, required: false }
-              - name: bus
-                label: 진안 버스 (해볼락 제작) — 섹션 머리
-                widget: object
-                fields:
-                  - { name: eyebrow, label: 상단 문구, widget: string }
-                  - { name: title, label: 제목 1줄, widget: string }
-                  - { name: title2, label: 제목 2줄, widget: string }
-                  - { name: subtitle, label: 소개 문구, widget: string }
-                  - name: cta
-                    label: 버튼
-                    widget: object
-                    fields:
-                      - { name: label, label: 버튼 문구, widget: string }
-                      - { name: href, label: 버튼 주소, widget: string }
-                      - { name: urlText, label: 표시 주소, widget: string }
-                  - name: stats
-                    label: 한눈에 숫자 (정류장·노선·권역·통합 데이터)
-                    widget: list
-                    collapsed: true
-                    summary: "{{fields.value}} {{fields.label}}"
-                    fields:
-                      - { name: value, label: 숫자, widget: string }
-                      - { name: label, label: 설명, widget: string }
-              - name: why
-                label: 왜 만들었나 · 소개
-                widget: object
-                fields:
-                  - { name: eyebrow, label: 상단 문구, widget: string }
-                  - { name: title, label: 제목, widget: string }
-                  - name: paragraphs
-                    label: 본문 문단 (한 줄에 문단 하나)
-                    widget: list
-                    field: { name: text, label: 문단, widget: text }
-              - name: features
-                label: 주요 기능 4컷
-                widget: object
-                fields:
-                  - { name: eyebrow, label: 상단 문구, widget: string }
-                  - { name: title, label: 제목, widget: string }
-                  - name: items
-                    label: 기능
-                    widget: list
-                    collapsed: true
-                    summary: "{{fields.num}} {{fields.title}}"
-                    fields:
-                      - { name: num, label: 번호 (01~04), widget: string }
-                      - { name: title, label: 제목, widget: string }
-                      - { name: desc, label: 설명, widget: text }
-                      - { name: image, label: 스크린샷, widget: image }
-                      - { name: alt, label: 이미지 설명, widget: string, required: false }
-              - name: sources
-                label: 데이터 통합 (군내·시외·실시간)
-                widget: object
-                fields:
-                  - { name: eyebrow, label: 상단 문구, widget: string }
-                  - { name: title, label: 제목, widget: string }
-                  - name: items
-                    label: 데이터 항목
-                    widget: list
-                    collapsed: true
-                    summary: "{{fields.title}}"
-                    fields:
-                      - { name: title, label: 제목, widget: string }
-                      - { name: desc, label: 설명, widget: text }
-              - name: expansion
-                label: 협력 및 확장
-                widget: object
-                fields:
-                  - { name: eyebrow, label: 상단 문구, widget: string }
-                  - { name: title, label: 제목, widget: string }
-                  - name: items
-                    label: 항목
-                    widget: list
-                    collapsed: true
-                    summary: "{{fields.title}}"
-                    fields:
-                      - { name: title, label: 제목, widget: string }
-                      - { name: desc, label: 설명, widget: text }
-                      - { name: contact, label: 연락처 문구, widget: string, required: false }
-              - { name: note, label: 데이터 출처 안내, widget: text }
+                  - { name: note, label: 데이터 출처 안내, widget: text }
           - name: contact
             label: 문의하기
             widget: object

@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{# 주소(도메인)가 줄 끝에서 하이픈으로 끊기지 않도록 감싼다 — 조각별 자동 이스케이프 유지 #}
-{% macro keep_token(text, token) %}{% if token and token in text %}{% set parts = text.split(token) %}{% for part in parts %}{{ part }}{% if not loop.last %}<span class="nowrap">{{ token }}</span>{% endif %}{% endfor %}{% else %}{{ text }}{% endif %}{% endmacro %}
 {% block main %}
 <main id="main">
-  <section class="page-hero page-hero--forest page-hero--local">
+  {# ── 1. 히어로 · 진안 포털 한눈에 ─────────────────────────────────────── #}
+  <section class="page-hero page-hero--forest page-hero--local" id="top">
     <div class="container">
       <p class="eyebrow eyebrow--light reveal">{{ local.hero.eyebrow }}</p>
       <h1 class="page-hero__title page-hero__title--display reveal">
@@ -12,210 +11,133 @@
       </h1>
       <p class="page-hero__sub reveal">{{ local.hero.subtitle }}</p>
 
-      {# 두 서비스 바로가기 카드 — 모바일 1열 · PC(901px 이상) 2열 #}
-      <div class="service-cards reveal">
-        {% for card in local.hero.cards %}
-        <article class="service-card service-card--{{ card.id }}">
-          <div class="service-card__top">
-            <span class="service-card__badge{% if card.external %} service-card__badge--external{% endif %}">{{ card.badge }}</span>
-            <span class="service-card__url">{{ card.url }}</span>
+      {# 대표 카드 — 진안 포털 (jin-an.kr) · 마이산 마을집 클레이 아이콘 #}
+      {% set portal = local.hero.portal %}
+      <article class="portal-card reveal">
+        <div class="portal-card__top">
+          <span class="portal-card__icon">
+            <img src="{{ portal.icon }}" alt="{{ portal.alt }}" width="96" height="96">
+          </span>
+          <div class="portal-card__body">
+            <div class="portal-card__meta">
+              <span class="portal-card__badge">{{ portal.badge }}</span>
+              <span class="portal-card__host">{{ portal.host }}</span>
+            </div>
+            <h2 class="portal-card__title">{{ portal.name }}</h2>
+            <p class="portal-card__desc">{{ portal.desc }}</p>
           </div>
-          <h2 class="service-card__title">{{ card.title }}</h2>
-          <p class="service-card__desc">{{ card.desc }}</p>
-          {% if card.note %}<p class="service-card__note">{{ keep_token(card.note, card.url) }}</p>{% endif %}
-          <div class="service-card__action">
-            <a class="btn btn--primary" href="{{ card.href }}" target="_blank" rel="noopener">{{ card.cta }} <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-
-  {# ── 진안 버스 (해볼락 제작) ──────────────────────────────────────────── #}
-  <section class="section section--why" id="bus">
-    <div class="container">
-      <header class="bus-head reveal">
-        <p class="eyebrow">{{ local.bus.eyebrow }}</p>
-        <h2 class="bus-head__title">
-          <span>{{ local.bus.title }}</span>
-          <span>{{ local.bus.title2 }}</span>
-        </h2>
-        <p class="bus-head__sub">{{ local.bus.subtitle }}</p>
-      </header>
-
-      <div class="bus-meta reveal">
-        <ul class="local-stats local-stats--light" aria-label="진안 버스 한눈에">
-          {% for st in local.bus.stats %}
-          <li class="local-stat"><strong>{{ st.value }}</strong><span>{{ st.label }}</span></li>
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div class="intro-grid why-grid">
-        <div class="reveal">
-          <p class="eyebrow">{{ local.why.eyebrow }}</p>
-          {# PC(901px 이상)에서만 쉼표 뒤에 줄바꿈 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
-          {% set why_title = local.why.title.split(', ', 1) %}
-          <h3 class="section-title">{% if why_title|length == 2 %}{{ why_title[0] }},<br class="pc-br"> {{ why_title[1] }}{% else %}{{ local.why.title }}{% endif %}</h3>
         </div>
-        <div class="prose reveal">
-          {% for p in local.why.paragraphs %}<p>{{ p }}</p>{% endfor %}
+        <div class="portal-card__action">
+          <a class="btn btn--primary" href="{{ portal.href }}" target="_blank" rel="noopener">{{ portal.cta }} <span aria-hidden="true">→</span></a>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <section class="section section--features local-features">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="eyebrow">{{ local.features.eyebrow }}</p>
-        <h2 class="section-title">{{ local.features.title }}</h2>
-      </header>
-      <div class="phone-cards">
-        {% for item in local.features["items"] %}
-        <article class="phone-card reveal">
-          <figure class="phone-card__media">
-            <img src="{{ item.image }}" alt="{{ item.alt }}" loading="lazy" decoding="async" width="780" height="1688">
-          </figure>
-          <div class="phone-card__body">
-            <span class="phone-card__num" aria-hidden="true">{{ item.num }}</span>
-            <h3 class="feature-card__title">{{ item.title }}</h3>
-            <p class="feature-card__desc">{{ item.desc }}</p>
-          </div>
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sources">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="eyebrow">{{ local.sources.eyebrow }}</p>
-        <h2 class="section-title">{{ local.sources.title }}</h2>
-      </header>
-      <div class="source-cards">
-        {% for item in local.sources["items"] %}
-        <article class="source-card reveal">
-          <span class="source-card__num" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
-          <h3 class="source-card__title">{{ item.title }}</h3>
-          <p class="source-card__desc">{{ item.desc }}</p>
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--expansion">
-    <div class="container intro-grid">
-      <div class="reveal">
-        <p class="eyebrow">{{ local.expansion.eyebrow }}</p>
-        {# PC(901px 이상)에서만 '함께 최신화하고,' 뒤에 줄바꿈 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
-        {% set expand_title = local.expansion.title.split(', ', 1) %}
-        <h2 class="section-title">{% if expand_title|length == 2 %}{{ expand_title[0] }},<br class="pc-br"> {{ expand_title[1] }}{% else %}{{ local.expansion.title }}{% endif %}</h2>
-      </div>
-      {# PC(901px 이상)에서만 카드 본문을 나눌 위치 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
-      {# 항목 순번(0부터): 2 = '로컬 앱 아이디어 제안' 카드, '알려주세요. ' 뒤에서 줄바꿈 #}
-      {% set expansion_pc_breaks = {2: '알려주세요. '} %}
-      <ul class="expansion-list">
-        {% for item in local.expansion["items"] %}
-        {% set desc_br = expansion_pc_breaks.get(loop.index0) %}
-        <li class="expansion-item reveal">
-          <h3 class="expansion-item__title">{{ item.title }}</h3>
-          <p class="expansion-item__desc">{% if desc_br and desc_br in item.desc %}{% set parts = item.desc.split(desc_br, 1) %}{{ parts[0] }}{{ desc_br }}<br class="pc-br">{{ parts[1] }}{% else %}{{ item.desc }}{% endif %}</p>
-          {% if item.contact %}
-          <p class="expansion-item__contact"><a href="mailto:{{ site.email }}">{{ site.email }}</a> <span class="nowrap">· <a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a></span></p>
-          {% endif %}
+      {# 5개 앱 바로가기 — 모바일 2열 · PC 5열 · 클레이 아이콘 5종 #}
+      <ul class="app-grid reveal" aria-label="{{ local.hero.appsLabel }}">
+        {% for app in local.hero.apps %}
+        <li>
+          <a class="app-tile app-tile--{{ app.id }}" href="{{ app.href }}" target="_blank" rel="noopener">
+            <span class="app-tile__icon">
+              <img src="{{ app.icon }}" alt="{{ app.alt }}" width="78" height="78" loading="lazy">
+            </span>
+            <span class="app-tile__text">
+              <span class="app-tile__name">{{ app.name }}</span>
+              <span class="app-tile__host">{{ app.host }}</span>
+              <span class="app-tile__badge{% if app.external %} app-tile__badge--external{% else %} app-tile__badge--own{% endif %}">{{ app.badge }}</span>
+            </span>
+          </a>
         </li>
         {% endfor %}
       </ul>
     </div>
   </section>
 
-  <section class="section section--note">
+  {# ── 2. 핵심 도식 — 문제 → 해결 (5개 앱 전부) ───────────────────────── #}
+  <section class="section section--solve" id="solve">
     <div class="container">
-      <p class="source-note reveal">{{ local.note }}</p>
-      <div class="section--note__action reveal">
-        <a class="btn btn--primary" href="{{ local.bus.cta.href }}" target="_blank" rel="noopener">{{ local.bus.cta.label }} <span aria-hidden="true">→</span></a>
-        <p class="bus-url bus-url--note">
-          <span class="bus-url__label">접속 주소</span>
-          <a class="bus-url__value" href="{{ local.bus.cta.href }}" target="_blank" rel="noopener">{{ local.bus.cta.urlText }}</a>
-        </p>
+      <header class="section-head reveal">
+        <p class="eyebrow">{{ local.solve.eyebrow }}</p>
+        <h2 class="section-title">{{ local.solve.title }}</h2>
+        <p class="section-sub">{{ local.solve.subtitle }}</p>
+      </header>
+
+      <div class="solve-list">
+        {% for app in local.solve.apps %}
+        <article class="solve-card solve-card--{{ app.id }} reveal" id="{{ app.id }}">
+          <header class="solve-card__head">
+            <span class="solve-card__icon">
+              <img src="{{ app.icon }}" alt="" width="54" height="54" loading="lazy">
+            </span>
+            <div class="solve-card__ident">
+              <div class="solve-card__meta">
+                <span class="app-badge{% if app.external %} app-badge--external{% endif %}">{{ app.badge }}</span>
+                <span class="solve-card__host">{{ app.host }}</span>
+              </div>
+              <h3 class="solve-card__name">{{ app.name }}</h3>
+            </div>
+            <a class="solve-card__open" href="{{ app.href }}" target="_blank" rel="noopener" aria-label="{{ app.name }} 열기">열기 <span aria-hidden="true">→</span></a>
+          </header>
+
+          {# 문제 → 해결 2단 도식 — 모바일은 세로(↓) · PC는 가로(→) #}
+          <div class="solve-flow">
+            <div class="solve-step solve-step--problem">
+              <span class="solve-step__label">문제</span>
+              <p class="solve-step__text">{{ app.problem }}</p>
+            </div>
+            <span class="solve-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+            </span>
+            <div class="solve-step solve-step--solution">
+              <span class="solve-step__label">해결</span>
+              <p class="solve-step__text">{{ app.solution }}</p>
+              {% if app.note %}<p class="solve-step__note{% if app.noteStrong %} solve-step__note--strong{% endif %}">{{ app.note }}</p>{% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
       </div>
     </div>
   </section>
 
-  {# ── 빠망아 도와줘! (외부 제작 · 픽앤고) — 진안 버스 소개 다음에 ─────────── #}
-  <section class="section section--pay" id="pay">
+  {# ── 3. 출처·신뢰 원칙 3카드 + 제보·아이디어 안내 ─────────────────────── #}
+  <section class="section section--trust" id="trust">
     <div class="container">
       <header class="section-head reveal">
-        <p class="eyebrow">{{ local.pay.eyebrow }}</p>
-        <div class="section-head__row">
-          <h2 class="section-title section-title--brand">{{ local.pay.title }}</h2>
-          <span class="badge-external">{{ local.pay.badge }}</span>
-        </div>
-        <p class="section-sub">{{ local.pay.subtitle }}</p>
+        <p class="eyebrow">{{ local.trust.eyebrow }}</p>
+        <h2 class="section-title">{{ local.trust.title }}</h2>
+        <p class="section-sub">{{ local.trust.subtitle }}</p>
       </header>
 
-      {# 왜 필요한가요? — 문제 → 솔루션 (진안 버스 섹션과 같은 intro-grid 결) #}
-      <div class="intro-grid pay-why">
-        <div class="reveal">
-          <p class="eyebrow">{{ local.pay.why.eyebrow }}</p>
-          {# PC(901px 이상)에서만 쉼표 뒤에 줄바꿈 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
-          {% set pay_why_title = local.pay.why.title.split(', ', 1) %}
-          <h3 class="section-title">{% if pay_why_title|length == 2 %}{{ pay_why_title[0] }},<br class="pc-br"> {{ pay_why_title[1] }}{% else %}{{ local.pay.why.title }}{% endif %}</h3>
-        </div>
-        <div class="prose reveal">
-          {# PC(901px 이상)에서만 '반면,' 뒤에 줄바꿈 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
-          {# 문단 순번(0부터): 0 = 첫 문단(문제), '반면,' 뒤에서 줄바꿈 #}
-          {% set pay_why_pc_breaks = {0: '반면,'} %}
-          {% for p in local.pay.why.paragraphs %}{% set p_br = pay_why_pc_breaks.get(loop.index0) %}<p>{% if p_br and p_br in p %}{% set parts = p.split(p_br, 1) %}{{ parts[0] }}{{ p_br }}<br class="pc-br">{{ parts[1] }}{% else %}{{ p }}{% endif %}</p>{% endfor %}
-        </div>
-      </div>
-
-      <div class="pay-notice reveal">
-        {% if local.pay.noticeTitle %}<p class="pay-notice__title">{{ local.pay.noticeTitle }}</p>{% endif %}
-        {# 출처 문구 강조 — '픽앤고 님이 만드신 서비스' 부분을 <strong>으로 감싼다 #}
-        <p class="pay-notice__body">{% set notice_parts = local.pay.notice.split('픽앤고 님이 만드신 서비스') %}{% for part in notice_parts %}{{ keep_token(part, local.pay.cta.urlText) }}{% if not loop.last %}<strong>픽앤고 님이 만드신 서비스</strong>{% endif %}{% endfor %}</p>
-      </div>
-
-      {# PC(901px 이상)에서만 카드 본문을 나눌 위치 — 모바일에서는 <br class="pc-br">가 숨겨져 자연 줄바꿈 #}
-      {# 항목 순번(0부터): 1 = '면을 누르면' 뒤, 2 = '확인까지' 뒤에서 줄바꿈 #}
-      {% set pay_points_pc_breaks = {1: '면을 누르면', 2: '확인까지'} %}
-      <div class="source-cards pay-points">
-        {% for item in local.pay.points %}
-        {% set desc_br = pay_points_pc_breaks.get(loop.index0) %}
-        <article class="source-card reveal">
-          <span class="source-card__num" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
-          <h3 class="source-card__title">{{ item.title }}</h3>
-          <p class="source-card__desc">{% if desc_br and desc_br in item.desc %}{% set parts = item.desc.split(desc_br, 1) %}{{ parts[0] }}{{ desc_br }}<br class="pc-br">{{ parts[1] }}{% else %}{{ item.desc }}{% endif %}</p>
+      <div class="trust-cards">
+        {% for item in local.trust["items"] %}
+        <article class="trust-card reveal">
+          <span class="trust-card__num" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
+          <h3 class="trust-card__title">{{ item.title }}</h3>
+          <p class="trust-card__desc">{{ item.desc }}</p>
         </article>
         {% endfor %}
       </div>
 
-      <div class="pay-shots">
-        {% for shot in local.pay.shots %}
-        <figure class="pay-shot reveal">
-          <div class="pay-shot__media">
-            <img src="{{ shot.image }}" alt="{{ shot.alt }}" loading="lazy" decoding="async" width="780" height="1688">
-          </div>
-          <figcaption class="pay-shot__caption">{{ shot.caption }}</figcaption>
-        </figure>
-        {% endfor %}
-      </div>
-
-      <div class="pay-actions reveal">
-        <a class="btn btn--primary" href="{{ local.pay.cta.href }}" target="_blank" rel="noopener">{{ local.pay.cta.label }} <span aria-hidden="true">→</span></a>
-        <p class="bus-url bus-url--note">
-          <span class="bus-url__label">접속 주소</span>
-          <a class="bus-url__value" href="{{ local.pay.cta.href }}" target="_blank" rel="noopener">{{ local.pay.cta.urlText }}</a>
+      <div class="report-box reveal">
+        <p class="report-box__eyebrow">{{ local.trust.report.eyebrow }}</p>
+        <h3 class="report-box__title">{{ local.trust.report.title }}</h3>
+        <p class="report-box__desc">{{ local.trust.report.desc }}</p>
+        <p class="report-box__contact">
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <span class="dot" aria-hidden="true">·</span>
+          <a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a>
         </p>
       </div>
-      <p class="source-note pay-note reveal">{{ local.pay.note }}</p>
+
+      <div class="trust-cta reveal">
+        <a class="btn btn--primary" href="{{ local.trust.cta.href }}" target="_blank" rel="noopener">{{ local.trust.cta.label }} <span aria-hidden="true">→</span></a>
+        <p class="bus-url bus-url--note">
+          <span class="bus-url__label">접속 주소</span>
+          <a class="bus-url__value" href="{{ local.trust.cta.href }}" target="_blank" rel="noopener">{{ local.trust.cta.urlText }}</a>
+        </p>
+      </div>
+      <p class="source-note trust-note reveal">{{ local.trust.note }}</p>
     </div>
   </section>
-
 </main>
 {% endblock %}
