@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{# 가운데점(·)으로 이어진 낱말이 줄바꿈으로 갈라지지 않게 묶는다 — 글자는 그대로 #}
+{% macro keep_pair(text, pair) %}{% if pair in text %}{% set parts = text.split(pair, 1) %}{{ parts[0] }}<span class="nowrap">{{ pair }}</span>{{ parts[1] }}{% else %}{{ text }}{% endif %}{% endmacro %}
 {% block main %}
 <main id="main">
   {# ── 1. 히어로 · 진안 포털 한눈에 ─────────────────────────────────────── #}
@@ -89,7 +91,7 @@
             </span>
             <div class="solve-step solve-step--solution">
               <span class="solve-step__label">해결</span>
-              <p class="solve-step__text">{{ app.solution }}</p>
+              <p class="solve-step__text">{% if app.id == 'issue' %}{{ keep_pair(keep_pair(app.solution, '팩트·출처'), '링크·찬반') }}{% else %}{{ app.solution }}{% endif %}</p>
               {% if app.note %}<p class="solve-step__note{% if app.noteStrong %} solve-step__note--strong{% endif %}">{{ app.note }}</p>{% endif %}
             </div>
           </div>
