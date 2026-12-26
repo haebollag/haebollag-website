@@ -8,6 +8,37 @@
   <meta name="author" content="{{ site.org }}">
   <link rel="canonical" href="{{ site.url }}{{ meta.path }}">
 
+  {% if page == "home" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": {{ (site.url ~ "/#organization") | tojson }},
+        "name": {{ site.org | tojson }},
+        "alternateName": ["해볼락", "Haebollag Social Cooperative", "HAEBOLLAG"],
+        "url": {{ (site.url ~ "/") | tojson }},
+        "logo": {{ (site.url ~ "/assets/img/logo-cube.webp") | tojson }},
+        "telephone": {{ site.phone | tojson }},
+        "email": {{ site.email | tojson }},
+        "description": {{ site.description | tojson }}
+      },
+      {
+        "@type": "WebSite",
+        "@id": {{ (site.url ~ "/#website") | tojson }},
+        "name": "해볼락",
+        "alternateName": "HAEBOLLAG",
+        "url": {{ (site.url ~ "/") | tojson }},
+        "inLanguage": "ko-KR",
+        "publisher": {"@id": {{ (site.url ~ "/#organization") | tojson }}}
+      }
+    ]
+  }
+  </script>
+  {% endif %}
+
+
   <!-- OpenGraph (카카오톡·페이스북 등 링크 공유) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
