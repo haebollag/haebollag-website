@@ -6,6 +6,7 @@
   <title>{{ meta.title }}</title>
   <meta name="description" content="{{ meta.description }}">
   <meta name="author" content="{{ site.org }}">
+  {% if page == "home" %}<meta name="google-site-verification" content="GrQair8cS0TvhIIn5dNw8t5YKxsiuUz6W65X-NZ-snY" />{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ meta.path }}">
 
   {% if page == "home" %}
