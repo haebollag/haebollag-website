@@ -60,7 +60,9 @@
       <header class="section-head reveal">
         <p class="eyebrow">{{ local.solve.eyebrow }}</p>
         <h2 class="section-title">{{ local.solve.title }}</h2>
+        {% if local.solve.subtitle %}
         <p class="section-sub">{{ local.solve.subtitle }}</p>
+        {% endif %}
       </header>
 
       <div class="solve-list">

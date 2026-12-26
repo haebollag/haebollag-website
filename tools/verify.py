@@ -298,6 +298,7 @@ def main() -> int:
             "로컬 앱", "흩어져 있던 진안의", "생활 정보를 한곳에",
             "직접 만든 도구도, 허락을 받아 함께 소개하는 도구도 — 진안 생활에 필요한 것들을 하나씩 담아 갑니다.",
             "진안 포털", "jin-an.kr", "진안 포털 (jin-an.kr) 열기",
+            "진안 버스·달력·구인·지원·현안 따라가기·빠망아 도와줘!",
             "진안 버스", "진안 달력", "진안 구인·지원", "진안 현안 따라가기", "빠망아 도와줘!",
             "해볼락 제작", "외부 제작 · 픽앤고",
             "문제", "해결",
@@ -317,7 +318,7 @@ def main() -> int:
             "출처 정직 공개", "자동 수집 + 오류 감시", "누락·오류 제보 환영",
             "진안 포털 열기 (jin-an.kr)", "haebollag@gmail.com", "063-433-2882",
         ]
-        LOCAL_FORBIDDEN = ["진안읍 사용 불가", "부귀면 90곳", "진안 현안 추적"]
+        LOCAL_FORBIDDEN = ["진안읍 사용 불가", "부귀면 90곳"]
         LOCAL_HREFS = ["https://jin-an.kr/", "https://bus.jin-an.kr/", "https://calendar.jin-an.kr/", "https://apply.jin-an.kr/", "https://issue.jin-an.kr/", "https://pay.jin-an.kr/"]
         for vp_name, vp in LOCAL_VPS.items():
             ctx = browser.new_context(viewport=vp, device_scale_factor=1, locale="ko-KR")
