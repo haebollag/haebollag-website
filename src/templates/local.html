@@ -103,7 +103,7 @@
     </div>
   </section>
 
-  {# ── 3. 출처·신뢰 원칙 3카드 + 제보·아이디어 안내 ─────────────────────── #}
+  {# ── 3. 출처·신뢰 원칙 3카드 (03 카드에 제보 연락처 포함) + 진안 포털 CTA ── #}
   <section class="section section--trust" id="trust">
     <div class="container">
       <header class="section-head reveal">
@@ -120,19 +120,14 @@
           <span class="trust-card__num" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
           <h3 class="trust-card__title">{{ item.title }}</h3>
           <p class="trust-card__desc">{{ item.desc }}</p>
+          {% if item.contact %}
+          <p class="trust-card__contact">
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            <a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a>
+          </p>
+          {% endif %}
         </article>
         {% endfor %}
-      </div>
-
-      <div class="report-box reveal">
-        <p class="report-box__eyebrow">{{ local.trust.report.eyebrow }}</p>
-        <h3 class="report-box__title">{{ local.trust.report.title }}</h3>
-        <p class="report-box__desc">{{ local.trust.report.desc }}</p>
-        <p class="report-box__contact">
-          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-          <span class="dot" aria-hidden="true">·</span>
-          <a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a>
-        </p>
       </div>
 
       <div class="trust-cta reveal">

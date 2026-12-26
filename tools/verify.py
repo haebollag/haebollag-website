@@ -41,7 +41,7 @@ VIEWPORTS = {"desktop": {"width": 1440, "height": 900}, "mobile": {"width": 390,
 ORPHAN_JS = r"""
 () => {
   const blocks = document.querySelectorAll(
-    'p, h1, h2, h3, h4, .eyebrow, .card__tag, .arrow-link, .btn, .contact-item__value, .feature-card__title, .timeline__title, .expansion-item__title, .portfolio__title, .portfolio__badge, .portfolio__subtitle, .section-title, .band__statement, .band__title, .contact-statement, .source-card__title, .portal-card__title, .app-tile__name, .solve-card__name, .solve-step__text, .trust-card__title, .report-box__title'
+    'p, h1, h2, h3, h4, .eyebrow, .card__tag, .arrow-link, .btn, .contact-item__value, .feature-card__title, .timeline__title, .expansion-item__title, .portfolio__title, .portfolio__badge, .portfolio__subtitle, .section-title, .band__statement, .band__title, .contact-statement, .source-card__title, .portal-card__title, .app-tile__name, .solve-card__name, .solve-step__text, .trust-card__title, .trust-card__contact'
   );
   const out = [];
   for (const el of blocks) {
@@ -286,6 +286,9 @@ def main() -> int:
           appTiles: document.querySelectorAll('.app-tile').length,
           solveCards: document.querySelectorAll('.solve-card').length,
           trustCards: document.querySelectorAll('.trust-card').length,
+          reportBoxes: document.querySelectorAll('.report-box').length,
+          trust3Links: Array.from((document.querySelectorAll('.trust-card')[2] || document).querySelectorAll('a[href]')).map(a => ({href: a.getAttribute('href'), text: a.textContent.trim()})),
+          trustContactLinks: Array.from(document.querySelectorAll('#trust a[href]')).filter(a => /^(mailto:|tel:)/.test(a.getAttribute('href'))).map(a => a.getAttribute('href')),
           appGridCols: getComputedStyle(document.querySelector('.app-grid')).gridTemplateColumns.split(' ').length,
           flowDir: getComputedStyle(document.querySelector('.solve-flow')).gridTemplateColumns.split(' ').length,
           icons: Array.from(document.querySelectorAll('.portal-card__icon img, .app-tile__icon img, .solve-card__icon img')).map(i => [i.getAttribute('src'), i.complete, i.naturalWidth]),
@@ -318,7 +321,7 @@ def main() -> int:
             "출처·제작자 표기", "자동 수집 + 오류 감시", "누락·오류 제보 환영", "어디서 가져왔는지 함께 적습니다",
             "진안 포털 열기 (jin-an.kr)", "haebollag@gmail.com", "063-433-2882",
         ]
-        LOCAL_FORBIDDEN = ["진안읍 사용 불가", "부귀면 90곳"]
+        LOCAL_FORBIDDEN = ["진안읍 사용 불가", "부귀면 90곳", "제보 · 아이디어", "틀린 곳이나 빠진 것이 보이면 알려 주세요"]
         LOCAL_HREFS = ["https://jin-an.kr/", "https://bus.jin-an.kr/", "https://calendar.jin-an.kr/", "https://apply.jin-an.kr/", "https://issue.jin-an.kr/", "https://pay.jin-an.kr/"]
         for vp_name, vp in LOCAL_VPS.items():
             ctx = browser.new_context(viewport=vp, device_scale_factor=1, locale="ko-KR")
@@ -340,6 +343,7 @@ def main() -> int:
                 "status": resp.status if resp else None,
                 "scrollWidth": D["scrollWidth"], "innerWidth": D["innerWidth"],
                 "appTiles": D["appTiles"], "solveCards": D["solveCards"], "trustCards": D["trustCards"],
+                "reportBoxes": D["reportBoxes"], "trust3Links": D["trust3Links"], "trustContactLinks": D["trustContactLinks"],
                 "appGridCols": D["appGridCols"], "flowDir": D["flowDir"],
                 "console_errors": console_errors, "failed_requests": failed, "orphans": orphans,
             }
@@ -353,6 +357,11 @@ def main() -> int:
             lc(f"{vp_name} 앱 바로가기 카드 5개", D["appTiles"] == 5, D["appTiles"])
             lc(f"{vp_name} 문제 → 해결 카드 5개", D["solveCards"] == 5, D["solveCards"])
             lc(f"{vp_name} 신뢰 원칙 카드 3개", D["trustCards"] == 3, D["trustCards"])
+            lc(f"{vp_name} 중복 제보 박스(.report-box) 삭제됨", D["reportBoxes"] == 0, D["reportBoxes"])
+            t3 = {(l["href"], l["text"]) for l in D["trust3Links"]}
+            lc(f"{vp_name} 03 카드에 이메일 링크(mailto:haebollag@gmail.com)", ("mailto:haebollag@gmail.com", "haebollag@gmail.com") in t3, D["trust3Links"])
+            lc(f"{vp_name} 03 카드에 전화 링크(tel:0634332882 · 063-433-2882)", ("tel:0634332882", "063-433-2882") in t3, D["trust3Links"])
+            lc(f"{vp_name} 03 카드 밖에는 제보 연락처 링크 없음", sorted(D["trustContactLinks"]) == ["mailto:haebollag@gmail.com", "tel:0634332882"], D["trustContactLinks"])
             expect_cols = 2 if vp_name == "mobile390" else 5
             lc(f"{vp_name} 앱 그리드 {expect_cols}열", D["appGridCols"] == expect_cols, D["appGridCols"])
             expect_flow = 1 if vp_name == "mobile390" else 3

@@ -1397,7 +1397,7 @@ button { font: inherit; }
   .solve-step__note { font-size: 13.5px; }
 }
 
-/* 출처·신뢰 원칙 3카드 + 제보·아이디어 안내 */
+/* 출처·신뢰 원칙 3카드 (03 카드에 제보 연락처 포함) */
 .section--trust { background: var(--hanji-deep); border-top: 1px solid var(--line); }
 .trust-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .trust-card {
@@ -1435,47 +1435,25 @@ button { font: inherit; }
 @media (min-width: 761px) {
   .trust-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
 }
-.report-box {
-  margin-top: clamp(18px, 2.4vw, 28px);
-  padding: clamp(20px, 2.4vw, 30px);
-  border: 1px solid rgba(181, 139, 76, .42);
-  border-left: 4px solid var(--gold);
-  border-radius: 18px;
-  background: var(--gold-soft);
-}
-.report-box__eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; color: #6B4E1F; }
-.report-box__title {
-  margin-top: 5px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(19px, 2vw, 23px);
-  line-height: 1.4;
-  letter-spacing: -.02em;
-  color: var(--forest-dark);
-  text-wrap: balance;
-}
-.report-box__desc { margin-top: 7px; max-width: 62ch; font-size: 15px; line-height: 1.72; color: #3E4A41; }
-.report-box__contact {
+.trust-card__contact {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
   margin-top: 12px;
-  font-size: 15.5px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1.6;
   letter-spacing: -.01em;
 }
-.report-box__contact a {
+.trust-card__contact a {
   color: var(--forest-dark);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: var(--gold);
   text-decoration-thickness: 1.5px;
-}
-.report-box__contact .dot { display: none; color: #8A7A55; }
-@media (min-width: 520px) {
-  .report-box__contact .dot { display: inline; }
 }
 .trust-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(24px, 3vw, 34px); }
 .trust-note { margin-top: clamp(22px, 2.6vw, 30px); max-width: 76ch; }
