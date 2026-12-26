@@ -109,7 +109,9 @@
       <header class="section-head reveal">
         <p class="eyebrow">{{ local.trust.eyebrow }}</p>
         <h2 class="section-title">{{ local.trust.title }}</h2>
+        {% if local.trust.subtitle %}
         <p class="section-sub">{{ local.trust.subtitle }}</p>
+        {% endif %}
       </header>
 
       <div class="trust-cards">
