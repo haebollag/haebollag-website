@@ -51,32 +51,32 @@
   "pages": {
     "home": {
       "path": "/",
-      "title": "해볼락 HAEBOLLAG | 지역청년문화 사회적협동조합",
-      "description": "지역에서 청년들이 선택할 수 있는 일과 도전의 기회를 만들어 갑니다. 진안의 지역청년문화 사회적협동조합 해볼락."
+      "title": "해볼락 HAEBOLLAG | 진안 지역청년문화 사회적협동조합",
+      "description": "전북 진안의 지역청년문화 사회적협동조합 해볼락. 지역에서 청년들이 선택할 수 있는 도전의 기회를 만들며 보드게임, 디자인·굿즈 제작, 지역문화 콘텐츠와 생활 앱을 기획합니다."
     },
     "about": {
       "path": "/about.html",
-      "title": "해볼락 소개 | HAEBOLLAG",
-      "description": "해볼락은 전북특별자치도 진안군을 기반으로 활동하는 사회적협동조합입니다. 해볼락의 미션과 걸어온 길을 소개합니다."
+      "title": "해볼락 소개 | 전북 진안 사회적협동조합",
+      "description": "해볼락은 전북특별자치도 진안군을 기반으로 청년의 도전 기회를 만들고 지역의 자원과 사람을 연결하는 사회적협동조합입니다."
     },
     "artworks": {
       "path": "/artworks.html",
-      "title": "J:IN ArtWorks | HAEBOLLAG",
+      "title": "보드게임·3D 제품·굿즈 제작 | J:IN ArtWorks 해볼락",
       "description": "지역을 콘텐츠로, 가능성을 현실로. 해볼락의 콘텐츠 기획·디자인·제작 전문 브랜드 J:IN ArtWorks의 보드게임·3D 제품·그림지도·굿즈 포트폴리오."
     },
     "design": {
       "path": "/design.html",
-      "title": "디자인·제작 | J:IN ArtWorks | HAEBOLLAG",
+      "title": "진안 디자인·소량 패키지·홍보물·굿즈 제작 | 해볼락 J:IN ArtWorks",
       "description": "아이디어를 디자인하고, 디자인을 현실로. 소량 패키지부터 홍보물, 맞춤형 굿즈, 프린팅 의류까지 — 해볼락 J:IN ArtWorks의 디자인·제작 포트폴리오와 제작 안내."
     },
     "local": {
       "path": "/local.html",
-      "title": "로컬 앱 · 진안 포털(jin-an.kr) · 다섯 개 생활 앱 | HAEBOLLAG",
+      "title": "진안군 생활 포털·진안 버스·지역 생활 앱 | 해볼락",
       "description": "진안 생활 정보를 한곳에 모은 jin-an.kr 포털과 다섯 개 생활 앱을 소개합니다. 해볼락이 만든 진안 버스·진안 달력·진안 구인·지원·진안 현안 따라가기, 픽앤고 님이 만드신 빠망아 도와줘!를 문제 → 해결로 정리했습니다."
     },
     "contact": {
       "path": "/contact.html",
-      "title": "문의하기 | HAEBOLLAG",
+      "title": "제작 의뢰·지역 협력 문의 | 해볼락",
       "description": "콘텐츠 개발, 디자인 및 제작 의뢰, 지역 협력과 새로운 프로젝트 등 다양한 제안을 기다립니다. 지역청년문화 사회적협동조합 해볼락."
     }
   },
